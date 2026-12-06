@@ -1,0 +1,226 @@
+[
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 2,
+    "A": 16,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 4,
+    "A": 16,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 8,
+    "A": 16,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 2,
+    "A": 256,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 4,
+    "A": 256,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 8,
+    "A": 256,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 2,
+    "A": 65536,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 4,
+    "A": 65536,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "rho",
+    "m": 8,
+    "A": 65536,
+    "rho": 0,
+    "reason": "positive endpoint excess required for each crossing"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 4,
+    "A": 2,
+    "rho": 1,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 8,
+    "A": 2,
+    "rho": 1,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 4,
+    "A": 2,
+    "rho": 16,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 8,
+    "A": 2,
+    "rho": 16,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 4,
+    "A": 2,
+    "rho": 256,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 8,
+    "A": 2,
+    "rho": 256,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 8,
+    "A": 4,
+    "rho": 1,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 8,
+    "A": 4,
+    "rho": 16,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2A",
+    "axis": "A",
+    "m": 8,
+    "A": 4,
+    "rho": 256,
+    "reason": "distinct slopes exceed available integers"
+  },
+  {
+    "exp": "2C",
+    "m": 8,
+    "ell": 4,
+    "min_A": 27,
+    "max_A": 15,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 16,
+    "ell": 4,
+    "min_A": 77,
+    "max_A": 15,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 32,
+    "ell": 4,
+    "min_A": 217,
+    "max_A": 15,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 64,
+    "ell": 4,
+    "min_A": 615,
+    "max_A": 15,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 64,
+    "ell": 8,
+    "min_A": 615,
+    "max_A": 255,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 128,
+    "ell": 4,
+    "min_A": 1745,
+    "max_A": 15,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 128,
+    "ell": 8,
+    "min_A": 1745,
+    "max_A": 255,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 256,
+    "ell": 4,
+    "min_A": 4955,
+    "max_A": 15,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 256,
+    "ell": 8,
+    "min_A": 4955,
+    "max_A": 255,
+    "reason": "insufficient integral intercept drop"
+  },
+  {
+    "exp": "2C",
+    "m": 256,
+    "ell": 12,
+    "min_A": 4955,
+    "max_A": 4095,
+    "reason": "insufficient integral intercept drop"
+  }
+]

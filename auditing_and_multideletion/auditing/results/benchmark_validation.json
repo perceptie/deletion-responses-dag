@@ -1,0 +1,9 @@
+{
+  "expected_benchmark_graphs_3A": 3210,
+  "actual_3A": 3210,
+  "3B_graphs": 390,
+  "3C_graphs": 1740,
+  "curve_rows": 2520,
+  "frontier_rows": 30030,
+  "failed_comparisons": []
+}
