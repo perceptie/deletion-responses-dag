@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the unpacked P01 v3 reproduction artifact with Python 3.9+."""
+"""Check the article’s finite certificates. Use `proofs` in a Git checkout."""
 import argparse
 import csv
 import hashlib
@@ -159,7 +159,7 @@ def dominance():
                 checks += 1
     require(checks == 20415 and 126**10 <= 2**10 * 5**41 and 129**10 <= 5 * 126**10,
             "DAG tail or total")
-    print("PASS Thm 23: 26 rows, 1014 transitions, 20415 integer prefixes and both tail bounds")
+    print("PASS Theorem 17 / Table S10: 26 rows, 1014 transitions, 20415 integer prefixes and both tail bounds")
 
 
 def negative_power_two(beta):
@@ -196,7 +196,7 @@ def entropy_and_grammar():
             require((u-uu) % g or (v-vv) % g, f"compatible residue classes at letter {i}")
     require(math.lcm(*(r[0] for r in letters)) == 360 and
             sum(Fraction(1, r[0]**2) for r in letters) == 1 and hist == HISTOGRAM,
-            "grammar LCM, area or Table S13(b) histogram")
+            "grammar LCM, area or Table S12 histogram")
     lower, _ = negative_power_two("0.32893039973")
     _, upper = negative_power_two("0.32893039974")
     require(sum(n * lower**c for c, n in hist.items()) > 1 >
@@ -358,7 +358,7 @@ def circuits():
             require(solver["b"] == b == len(layers)-1 and solver["max"] == optimum and
                     layers[-1] == actual and actual[0] == 1 and actual[3] == optimum,
                     f"rank-{b} from-zero witness")
-    print("PASS Thm 20 / Lemma 11: 10 optimum records; 30 family and 9 from-zero physical witnesses; "
+    print("PASS Theorem 14 / Table S9: 10 optimum records; 30 family and 9 from-zero physical witnesses; "
           "rank 9 40868/6575227, rank 10 413954/114093144")
 
 
@@ -507,7 +507,7 @@ def benchmarks():
     audit = importlib.import_module("verify")
     a = audit.audit_a()
     require((a["hash_matches"], a["sanity_graph_draws"]) == (300,110), "V3-A totals")
-    print("PASS V3-A: 300/300 paired hull digests; 110 independent small-graph sanity checks")
+    print("PASS Suite SP: 300/300 paired hull digests; 110 independent small-graph sanity checks")
     b = audit.audit_b()
     rows = audit.read("v3b_r2_raw.csv")
     timeouts = {r["graph_sha256"] for r in rows if r["status"] == "timeout"}
@@ -524,10 +524,10 @@ def benchmarks():
         require(len(errors) == 221 and max(errors) <= Fraction(epsilon) and
                 format(float(max(errors)), ".5e") == rounded, f"V3-B paired losses at {epsilon}")
         maxima.append(rounded)
-    print("PASS V3-B: 780 runs, 741 complete, 39 Exact timeouts, 78 unpaired NA; "
+    print("PASS Suite R2: 780 runs, 741 complete, 39 Exact timeouts, 78 unpaired NA; "
           f"442/442 exact loss bounds; maxima {maxima[0]} (0.1), {maxima[1]} (0.05)")
     require(check_c(audit) == 380, "V3-C case count")
-    print("PASS V3-C: 380/380 elimination-order certificates and reconstructed full-domain responses")
+    print("PASS Suite TW: 380/380 elimination-order certificates and reconstructed full-domain responses")
 
 
 def check():
@@ -625,10 +625,18 @@ def replay():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "replay"))
+    parser.add_argument("action", choices=("proofs", "check", "replay"),
+                        help="proofs runs the current certificate checks. check and replay require the historical nested archive.")
     args = parser.parse_args()
     if sys.version_info < (3,9) or not __debug__:
         parser.error("use Python 3.9+ with assertions enabled")
+    if args.action == "proofs":
+        for test in (circuits, dominance, entropy_and_grammar, dictionaries, planar):
+            test()
+        return
+    if not (ROOT / MANIFEST).is_file():
+        parser.error("This action needs the historical archive. In Git, use 'proofs' "
+                     "or run python3 -B verify_artifact.py --light from the repository root.")
     check()
     print("PASS check: 0 failures", flush=True)
     if args.action == "replay":
