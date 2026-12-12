@@ -47,11 +47,15 @@ def verify_receipt(root):
     sanity()
 
 
-def suite_run(root, jobs):
+def suite_run(root, jobs, *, pinned=True):
     # Use the archived case generator and per-case compiler verbatim. Only the
     # original host-bound outer driver and environment inventory are replaced.
     from suite import MASTER_SEED, cases, run_case
     out = root/"results"
+    if not pinned:
+        if (root / "hardware_manifest.json").exists():
+            raise FileExistsError("Use an empty output directory for recomputation")
+        out.mkdir(parents=True, exist_ok=False)
     started = datetime.now(timezone.utc).isoformat()
     before = perf_counter()
     workload, holes = cases()
@@ -61,19 +65,22 @@ def suite_run(root, jobs):
     with (out/"inputs.jsonl").open("w") as inp, (out/"graphs.csv").open("w",newline="") as stream:
         rows = csv.DictWriter(stream,fieldnames=cols)
         rows.writeheader()
-        from multiprocessing import SimpleQueue
-        cpus = sorted(os.sched_getaffinity(0))
-        assert len(cpus) == jobs
-        queue = SimpleQueue()
-        for cpu in cpus:
-            queue.put(cpu)
-        with ProcessPoolExecutor(max_workers=jobs, initializer=pin, initargs=(queue,)) as pool:
+        pool_options = {}
+        if pinned:
+            from multiprocessing import SimpleQueue
+            cpus = sorted(os.sched_getaffinity(0))
+            assert len(cpus) == jobs
+            queue = SimpleQueue()
+            for cpu in cpus:
+                queue.put(cpu)
+            pool_options = dict(initializer=pin, initargs=(queue,))
+        with ProcessPoolExecutor(max_workers=jobs, **pool_options) as pool:
             for count, (info, records) in enumerate(pool.map(run_case,workload,chunksize=4),1):
                 inp.write(json.dumps(info,separators=(",",":"))+"\n")
                 rows.writerows(records)
                 if count%500==0:
                     print(f"completed {count}/{len(workload)}",flush=True)
-    manifest = dict(hostname=platform.node(), os=platform.platform(), python=platform.python_version(),
+    manifest = dict(hostname="local-worker", affinity_pinned=pinned, os=platform.platform(), python=platform.python_version(),
                     logical_cpus=os.cpu_count(), pool_workers=jobs, seed=MASTER_SEED,
                     started_utc=started, finished_suite_utc=datetime.now(timezone.utc).isoformat(),
                     suite_seconds=round(perf_counter()-before,3),
@@ -89,20 +96,25 @@ def summarize(root):
     hw = json.loads((root / "hardware_manifest.json").read_text())
     report.write_text(
         f"Host {hw['hostname']}, Python {hw['python']}, {hw['pool_workers']} workers, "
-        f"seed {hw['seed']}, suite_seconds={hw['suite_seconds']:.1f}
-"
+        f"seed {hw['seed']}, suite_seconds={hw['suite_seconds']:.1f}\n"
     )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["verify","suite","summary"])
+    parser.add_argument("action", choices=["verify","suite","summary","recompute"],
+                        help="suite pins Linux workers. recompute checks results without pinning in a fresh source tree. verify needs a historical delivery receipt.")
     parser.add_argument("root", type=Path)
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     root = args.root.resolve()
     sys.path.insert(0,str(root/"src"))
-    if args.action=="verify":
+    if args.action=="recompute":
+        if not __debug__:
+            parser.error("Recomputation requires Python assertions")
+        sanity()
+        suite_run(root, args.jobs, pinned=False)
+    elif args.action=="verify":
         verify_receipt(root)
     elif args.action=="summary":
         summarize(root)

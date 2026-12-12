@@ -77,8 +77,7 @@ def main():
     hardware["corridor_limit_seconds"] = 30
     hardware["corridor_memory_cap_mib"] = {"r1": 768, "r2": 2048}
     hardware["offline_3a_hull_replay_cpus"] = list(range(32, 55))
-    (ROOT / "hardware_manifest.json").write_text(json.dumps(hardware, indent=2) + "
-")
+    (ROOT / "hardware_manifest.json").write_text(json.dumps(hardware, indent=2) + "\n")
 
 
 if __name__ == "__main__":

@@ -29,6 +29,25 @@ def reference():
     import reference_verify
     return reference_verify
 
+def sources():
+    """Check fresh-run entry points even when all measurements already exist."""
+    names = j(ROOT / "replay_inputs.json")["replay_inputs"]
+    assert len(names) == len(set(names))
+    driver = "synthesis_and_treewidth/synthesis/synthesis_portable.py"
+    assert {driver, "hardware.py", "run_fresh.sh", "run_existing.sh",
+            "start_synthesis.sh", "replay_inputs.json"} <= set(names)
+    python_files = 0
+    for name in names:
+        path = (ROOT / name).resolve()
+        assert ROOT in path.parents and path.is_file(), name
+        if path.suffix == ".py":
+            compile(path.read_bytes(), name, "exec")
+            python_files += 1
+    subprocess.run([sys.executable, "-B", str(ROOT / driver), "--help"],
+                   check=True, stdout=subprocess.DEVNULL)
+    return dict(replay_inputs=len(names), python_files=python_files)
+
+
 def synthesis():
     from baseline import fingerprint
     pins=j(ROOT/"baseline_sha256.json")
@@ -195,7 +214,7 @@ def baselines():
         cpus=hw[field]
         assert len(cpus)==len(set(cpus)) and all(len(set(cpus)&set(group))<=1 for group in siblings.values())
     return dict(deterministic_fingerprints=check(ROOT),**audit(),**flagship())
-PARTS=("synthesis","auditing","envdp","certificates","corridor","baselines")
+PARTS=("sources","synthesis","auditing","envdp","certificates","corridor","baselines")
 if __name__=="__main__":
     if not __debug__:raise SystemExit("Python assertions must be enabled")
     cli=argparse.ArgumentParser(description=__doc__)
