@@ -19,6 +19,10 @@ Table 5 reports summaries of the within-pair log₂ ratios. A positive value mea
 
 ## Reconstructing the layouts
 
-For each of the 360 corridors, [corridors.csv](corridors.csv) gives the budget, the threshold from Theorem 20, the two measured one-deletion maxima and a SHA-256 digest when a correcting layout exists. In each bundle the algorithm leaves the shortest arm for last, breaking ties by edge order. It marks two edges on every other arm and spends any surplus in edge order. Serial convolution verifies that one loss leaves exactly one compatible route in each of the 264 feasible cases. Neither benchmark policy achieved this on any of the 360 corridors.
+For each of the 360 corridor trials, [corridors.csv](corridors.csv) gives the budget, the threshold from Theorem 20, the two measured one-deletion maxima and a SHA-256 digest when a correcting layout exists. In each bundle the algorithm leaves the shortest arm for last, breaking ties by edge order. It marks two edges on every other arm and spends any surplus in edge order. Serial convolution verifies that one loss leaves exactly one compatible route in each of the 264 feasible cases. Neither measured layout achieved this in any of the 360 trials. Deduplicating the sorted lists of directed edges leaves 351 numbered topologies and 255 feasible ones.
 
 The digest covers the marked graph in generator order. Encode the vertex and edge counts on the first line, then one row per edge with tail, head and a 0/1 sensor flag. Fields use single spaces and each line ends in LF. An infeasible budget has digest `NA`. The results describe synthetic instances and contain no field measurements.
+
+## Timing boundaries
+
+The script also reads the 20 corridor trials with 2,048 vertices, shortcut probability 0.15 and Bernoulli coverage 0.40 from [runs.csv](../corridor_case_study/runs.csv). It reports kernel and wall times in milliseconds for Exact1 and the solver with a supplied decomposition. The latter wins all 20 kernel comparisons and none of the process-time comparisons. The two methods use different input channels. These figures summarize recorded runs and do not isolate the cost of any individual overhead.

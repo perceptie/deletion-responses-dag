@@ -116,6 +116,7 @@ def analyse():
             cells[key][r["placement"]] = r
     assert len(cells) == 720
     pairs, constructions = [], []
+    topologies = {}
     for (fam, n, eta, rep), rows in sorted(cells.items()):
         p, u = rows["path-priority"], rows["uniform-budget"]
         assert all(p[k] == u[k] for k in ("E", "b", "observed", "sensor_seed", "topology_seed"))
@@ -145,11 +146,31 @@ def analyse():
                     base = [(i, j) for i, j, _ in edges]
                 assert base == [(i, j) for i, j, _ in edges]
                 assert exact_one(edges, stages) == (int(row["A"]), int(row["x1"]))
+            topology = tuple(sorted(base))
+            # Count labelled topologies only once across paired seed settings.
+            assert topologies.setdefault(topology, witness) == witness
             constructions.append(dict(V=n, eta=eta, rep=rep, E=p["E"], sensors=q,
                 threshold=2*b, feasible=int(q >= 2*b), uniform=u["x1"], priority=p["x1"],
                 witness_sha256=witness or "NA"))
     assert len(constructions) == 360
-    return pairs, constructions
+    return pairs, constructions, topologies
+
+
+def timed_corridors():
+    """Compare kernel and process times on the same 20 Bernoulli trials."""
+    times = defaultdict(dict)
+    for row in read("runs.csv"):
+        if (row["family"] == "G2" and int(row["V"]) == 2048
+                and float(row["eta"]) == .15 and row["placement"] == "bernoulli"
+                and float(row["theta"]) == .4 and row["method"] in ("Exact1", "SP")):
+            assert row["status"] == "ok" and row["method"] not in times[row["id"]]
+            times[row["id"]][row["method"]] = row
+    assert len(times) == 20
+    for field in ("kernel_ms", "wall_ms"):
+        general, sp = ([float(t[method][field]) for t in times.values()]
+                       for method in ("Exact1", "SP"))
+        print(field, "Exact1/SP medians:", median(general), median(sp),
+              "SP faster:", sum(s < g for s, g in zip(sp, general)), "of", len(times))
 
 
 def compare(name, records, write):
@@ -168,11 +189,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="replace only the two derived CSV files")
     args = parser.parse_args()
-    pairs, plans = analyse()
+    pairs, plans, topologies = analyse()
     compare("pairs.csv", pairs, args.write)
     compare("corridors.csv", plans, args.write)
     print("Matched deployments:", len(pairs), "corridors:", len(plans),
           "constructed:", sum(t["feasible"] for t in plans))
+    print("Distinct numbered corridor topologies:", len(topologies),
+          "feasible:", sum(v is not None for v in topologies.values()))
+    print("Weighted worse but unweighted better:",
+          sum(t["weighted_priority"] > t["weighted_uniform"] and
+              t["two_priority"] < t["two_uniform"] for t in pairs))
+    timed_corridors()
     for name in ("one", "two", "weighted"):
         print(name, "worse:", sum(t[name+"_priority"] > t[name+"_uniform"] for t in pairs),
               "certified:", sum(t[name+"_certified_worse"] for t in pairs))

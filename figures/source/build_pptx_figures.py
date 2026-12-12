@@ -273,7 +273,7 @@ def corridor():
         for x in (10,140,280,380):
             dot((x,yy),3.1,"E9F2F8")
         label(427,yy-9,["(a) Priority","(b) Correcting"][row],9.5,bold=True,w=78)
-        label(427,yy+7,["3 routes","1 route"][row],10,BLUE,True,w=70)
+        label(427,yy+7,["H₁ = 3","H₁ = 1"][row],10,BLUE,True,w=70)
     finish("fig07_corridor")
 
 
