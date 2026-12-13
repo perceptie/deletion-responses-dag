@@ -31,6 +31,7 @@ The first command checks the stored results available in Git, the source list, P
 The analysis uses 720 pairs of equal-budget layouts, 360 on grids and 360 on serial corridors. It reuses the recorded inputs without retiming the solvers. A strict reversal means that two common extensions give opposite strict rankings.
 
 - With at most two losses, 67 grid pairs and no corridor pairs admit a reversal. Comparing zero and two losses identifies all 67 in this sample. The unweighted and weighted two-loss queries give opposite rankings on 19 pairs.
+- Restricting the extension to one added sensor leaves 18 of the 67 reversals. The fixed fork in Fig. 1 detects 17. An independent [path enumeration](analysis/check_grid.py) reconstructs the remaining pair from the plain grid in Fig. 9(a), row 12.
 - Even the three separate allowances miss an endpoint of the attainable interval in 121 pairs. [continuations.csv](analysis/continuations.csv) supplies exact rational endpoints and integer directions for both radii. The last two columns include bypasses.
 - At one loss, neither measured layout uniquely identifies every path on any of the 360 corridors. Reallocating the same budget succeeds in all 264 feasible trials. [corridors.csv](analysis/corridors.csv) gives the thresholds and layout hashes.
 

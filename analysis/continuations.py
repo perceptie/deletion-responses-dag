@@ -57,6 +57,34 @@ def interval(p, u):
     return candidates[0], candidates[-1]
 
 
+def single_sensor(p, q):
+    """Attainable ratios using at most one new sensor (Supplement A.3).
+
+    A suffix with a silent paths and b paths through a single label has
+    two types of records. Losing the label gives a*A_r(w)+b*A_{r-1}(w)
+    at a specified internal record w. Retaining it gives b*A_r(w).
+    Both families give linear forms in the same nonnegative pair (a,b).
+    """
+    def lift(points):
+        return sorted({(v[-1], v[-2]) for v in points} | {(0, max(v[-1] for v in points))})
+
+    def ceiling(x, y):
+        m, n = (tuple(map(max, zip(*a))) for a in (x, y))
+        t = min(Fraction(1), Fraction(n[-1], n[-2])-1)
+        return (m[-1] + t*m[-2]) / n[-1]
+
+    left, right = lift(p), lift(q)
+    (lo, v), (hi, w) = interval(left, right)
+    baseline = Fraction(support(left, (1,0)), support(right, (1,0)))
+    fixed = Fraction(support(left, (1,1)), support(right, (1,1)))
+    lower, upper = 1/ceiling(q, p), ceiling(p, q)
+    assert lower <= lo <= min(baseline, fixed) <= max(baseline, fixed) <= hi <= upper
+    return dict(single_lower=lo, single_upper=hi,
+                single_lower_ab=" ".join(map(str, v)), single_upper_ab=" ".join(map(str, w)),
+                single_profile_lower=lower, single_profile_upper=upper,
+                unextended=baseline, fixed_fork=fixed)
+
+
 def profile_bound(p, q):
     """Sharp serial upper bound when only the two lists of H_j are given."""
     assert len(p) == len(q) and min(p+q) > 0
@@ -166,10 +194,15 @@ def analyse():
                 assert lo <= lower <= upper <= hi
             if identical:
                 assert lo == hi == low == high == 1
+            single = single_sensor(p[r-1], u[r-1])
+            assert lo <= single["single_lower"] <= single["single_upper"] <= hi
+            assert profile_lo <= single["single_profile_lower"]
+            assert single["single_profile_upper"] <= profile_hi
             yield dict(family=key[0], V=key[1], eta=key[2], rep=key[3], r=r,
                        lower=lo, upper=hi, lower_ray=" ".join(map(str, v)),
                        upper_ray=" ".join(map(str, w)), relation=relation(lo, hi),
                        profile_lower=profile_lo, profile_upper=profile_hi, identical_layout=int(identical),
+                       **single,
                        empty_priority=" ".join(map(str, a)), empty_uniform=" ".join(map(str, b)),
                        context_min=low, context_max=high)
 
@@ -189,6 +222,17 @@ if __name__ == "__main__":
                   if x["family"] == family and x["r"] == radius)))
     for radius in (1, 2):
         sample = [x for x in rows if x["r"] == radius]
+        # Compare the fixed fork with all single-sensor extensions.
+        cross = [x for x in sample if x["single_lower"] < 1 < x["single_upper"]]
+        fixed = [x for x in sample if (x["fixed_fork"]-1)*(x["unextended"]-1) < 0]
+        assert all(x in cross for x in fixed)
+        print("radius", radius, "one-sensor reversals:", len(cross),
+              "including fixed fork versus unextended:", len(fixed))
+        for x in cross:
+            if x not in fixed:
+                print("missed by the fixed fork:", *(x[k] for k in
+                      ("family", "V", "eta", "rep", "unextended", "fixed_fork", "single_lower",
+                       "single_upper", "single_lower_ab", "single_upper_ab")))
         ties = [x for x in sample if x["family"]=="G2" and x["relation"]=="equal"]
         print("G2 serial ties:", len(ties), "of which identical layouts:",
               sum(x["identical_layout"] for x in ties))
