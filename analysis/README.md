@@ -1,6 +1,13 @@
 # Sensor placement on synthetic networks
 
-From the repository root, run `python3 -B analysis/placement.py` to recompute both tables in memory and compare them with the checked-in CSVs. The script uses the Python standard library and the [generator](../corridor_case_study/models.py). The optional `--write` flag replaces only the two tables in this directory. This is an untimed analysis of archived instances.
+Run these commands from the repository root using Python 3.9 or later with assertions enabled.
+
+```sh
+python3 -B analysis/placement.py
+python3 -B analysis/continuations.py
+```
+
+They recompute three tables in memory and check the saved CSVs. Both use the standard library and the [instance generator](../corridor_case_study/models.py). With `--write`, the first replaces only `pairs.csv` and `corridors.csv`, the second only `continuations.csv`. These are post hoc calculations on archived synthetic instances, performed without retiming the solvers.
 
 ## How to read the comparisons
 
@@ -15,11 +22,21 @@ Each row in [pairs.csv](pairs.csv) compares a uniform sample of links with a sel
 | `d_uniform` | Cycle rank less the silent cycle rank in the uniform placement |
 | `*_certified_worse` | One if the priority lower bound strictly exceeds the uniform upper bound from Theorem 3. A zero leaves the direction undecided by that test. |
 
-Table 5 reports summaries of the within-pair log₂ ratios. A positive value means the priority placement admits more explanations. The unweighted and weighted two-deletion comparisons can disagree.
+Table 5 reports directions and certificates. Table 6 classifies the serial intervals. Table S16 gives within-pair log₂ ratios at shortcut probability 0.15. A positive value means a higher priority score. In 19 pairs the weighted score increased while the unweighted two-deletion count decreased.
+
+## Comparing all extensions
+
+[continuations.csv](continuations.csv) has one row per matched pair and radius (1 or 2). For each graph the script checks the seeds, edge list, budget and SHA-256 of the marked graph. It verifies the integer hulls against the recorded solver digests. Exact1 stores the counts for exactly zero and exactly one deletion. Exact2 uses cumulative counts. We convert both to cumulative coordinates before comparing them.
+
+Let P denote path priority and Q the uniform sample. For a common serial extension, the ratio of maximum ambiguities P/Q ranges over the rational points of the closed interval in columns `lower` and `upper`. The corresponding primitive direction vectors are `lower_ray` and `upper_ray`. Their entries, in reverse order and scaled by a common integer, count parallel paths with each number of labels in a realizing extension. Maximizing the ratio on a normal cone of the denominator reduces to testing its extreme rays. Interchanging P and Q gives the minimum. The script uses exact integer and rational arithmetic.
+
+`relation` classifies this **serial** interval. The values `lower` and `higher` indicate strict dominance in every extension. Values ending in `_or_equal` include a tie at one endpoint. The singleton [1, 1] is `equal`. A `reversal` requires both strict directions. This happens in 34 grid pairs at radius one and 67 at radius two. Neither radius gives a reversal on the sampled corridors.
+
+The last four columns address a larger class of substitutions. `empty_priority` and `empty_uniform` store the cumulative counts for the empty record. `context_min` and `context_max` also allow bypasses of the network. For example, in G1 at 64 vertices, shortcut probability 0.30 and replicate 9, the radius-two serial minimum is 59/128. With 30 silent bypass paths, the worst counts become 30 and 69, giving the context minimum 10/23. Supplement A derives the calculation.
 
 ## Reconstructing the layouts
 
-For each of the 360 corridor trials, [corridors.csv](corridors.csv) gives the budget, the threshold from Theorem 20, the two measured one-deletion maxima and a SHA-256 digest when a correcting layout exists. In each bundle the algorithm leaves the shortest arm for last, breaking ties by edge order. It marks two edges on every other arm and spends any surplus in edge order. Serial convolution verifies that one loss leaves exactly one compatible route in each of the 264 feasible cases. Neither measured layout achieved this in any of the 360 trials. Deduplicating the sorted lists of directed edges leaves 351 numbered topologies and 255 feasible ones.
+For each of the 360 corridor trials, [corridors.csv](corridors.csv) gives the budget, the threshold from Theorem 20, the two measured one-deletion maxima and a SHA-256 digest when a correcting layout exists. In each bundle the algorithm sets aside a shortest arm, breaking ties by edge order. It marks two edges on every other arm and spends any surplus in edge order. Serial convolution verifies that one loss leaves exactly one compatible route in each of the 264 feasible cases. Neither measured layout achieved this in any of the 360 trials. Deduplicating the sorted lists of directed edges leaves 351 numbered topologies and 255 feasible ones.
 
 The digest covers the marked graph in generator order. Encode the vertex and edge counts on the first line, then one row per edge with tail, head and a 0/1 sensor flag. Fields use single spaces and each line ends in LF. An infeasible budget has digest `NA`. The results describe synthetic instances and contain no field measurements.
 

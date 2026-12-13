@@ -1,350 +1,575 @@
 #!/usr/bin/env python3
-"""Rebuild quantitative figures from the original suites and placement analysis."""
+"""Build nine vector figures from recorded data, certificates and exact formulas."""
 import csv
 import math
 import os
 from collections import defaultdict
-from fractions import Fraction
+from fractions import Fraction as Q
 from pathlib import Path
 from statistics import median
 
-import matplotlib
-matplotlib.use("Agg")
+import matplotlib as mpl
+mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
-from matplotlib.patches import Rectangle
-from matplotlib.ticker import ScalarFormatter, NullLocator
+from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.lines import Line2D
+from matplotlib.ticker import NullLocator
 import numpy as np
 
 BASE = Path(__file__).resolve().parents[2]
 LOCAL = BASE.parent / "code" / "deletion-responses-dag"
-ROOT = Path(os.getenv("ARTIFACT_DIR", BASE if (BASE / "corridor_case_study").exists() else LOCAL))
+ROOT = Path(os.getenv("ARTIFACT_DIR", BASE if (BASE / "corridor_case_study").is_dir() else LOCAL))
 ANALYSIS = Path(os.getenv("ANALYSIS_DIR", (BASE if (BASE / "analysis").is_dir() else LOCAL) / "analysis"))
 OUT = Path(os.getenv("FIG_OUT_DIR", Path(__file__).resolve().parents[1] / "assets"))
 TW = ROOT / "synthesis_and_treewidth/treewidth/results"
 ENV = ROOT / "auditing_and_multideletion/envdp/results"
+ROAD = ROOT / "corridor_case_study"
 OUT.mkdir(parents=True, exist_ok=True)
-INK, BLUE, RED, TEAL = "#152D40", "#195581", "#A13D1F", "#00695F"
-GRAY, LIGHT, GRID, PURPLE = "#526675", "#B4C5CF", "#DCE6EB", "#694484"
-STYLE = [(BLUE,"o","-"), (RED,"^","--"), (TEAL,"s","-."), (PURPLE,"D",":")]
-plt.rcParams.update({
-    "font.family":"serif", "font.serif":["Times New Roman","TeX Gyre Termes","Times","STIXGeneral"],
-    "font.size":9, "mathtext.fontset":"stix", "axes.linewidth":.62, "axes.edgecolor":GRAY,
-    "axes.labelcolor":INK, "text.color":INK, "axes.spines.top":False, "axes.spines.right":False,
-    "xtick.color":INK,"ytick.color":INK, "xtick.labelsize":8.3, "ytick.labelsize":8.3,
-    "axes.axisbelow":True, "legend.frameon":False, "legend.fontsize":8.4,
-    "xtick.major.size":2.4, "ytick.major.size":2.4,"xtick.major.pad":2.5,"ytick.major.pad":2.5,
-    "axes.labelpad":2.8, "pdf.fonttype":42, "svg.fonttype":"none", "svg.hashsalt":"responses",
-    "lines.linewidth":1.1, "lines.markersize":4, "savefig.facecolor":"white"
+INK, SLATE, LIGHT, GRID = "#172B43", "#475F76", "#B4C3D0", "#D9E3EA"
+BLUE, RED, TEAL, PURPLE = "#245DA6", "#B34222", "#00736A", "#724397"
+ICE, PEACH, MIST = "#E3EFFC", "#FCE7D9", "#EFF3F7"
+# colour, shape, line style, fill
+STYLES = [(BLUE, "o", "-", True), (RED, "^", "--", False),
+          (TEAL, "D", "-.", True), (PURPLE, "s", ":", False)]
+FONTS = {f.name for f in font_manager.fontManager.ttflist}
+SANS = next(f for f in ("Arial", "Liberation Sans", "DejaVu Sans") if f in FONTS)
+mpl.rcParams.update({
+    "font.family": SANS, "font.size": 8.3, "mathtext.fontset": "stix",
+    "mathtext.default": "it", "pdf.fonttype": 42, "ps.fonttype": 42,
+    "svg.fonttype": "none", "svg.hashsalt": "deletion-responses-dag",
+    "axes.labelsize": 8.8, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": SLATE, "ytick.color": SLATE, "xtick.labelsize": 8, "ytick.labelsize": 8,
+    "xtick.major.pad": 2.4, "ytick.major.pad": 2.4, "xtick.major.width": .6, "ytick.major.width": .6,
+    "xtick.major.size": 2.4, "ytick.major.size": 2.4, "axes.labelpad": 2.5,
+    "axes.spines.right": False, "axes.spines.top": False, "axes.linewidth": .65,
+    "axes.edgecolor": SLATE, "axes.axisbelow": True, "lines.linewidth": 1.15,
+    "lines.markersize": 4, "lines.markeredgewidth": 1, "grid.color": GRID, "grid.linewidth": .45,
+    "legend.fontsize": 8.15, "legend.frameon": False, "legend.borderpad": 0,
+    "legend.handletextpad": .42, "legend.columnspacing": 1, "legend.handlelength": 1.65,
+    "legend.borderaxespad": 0, "hatch.linewidth": .55, "savefig.dpi": 300,
 })
+W = 468
 
 
-def records(file):
-    with file.open() as stream:
-        yield from csv.DictReader(stream)
+def records(path):
+    with path.open(encoding="utf8", newline="") as f:
+        yield from csv.DictReader(f)
 
 
 def canvas(h):
-    return plt.figure(figsize=(468/72.27,h/72.27))
+    return plt.figure(figsize=(W/72, h/72))
 
 
-def title(fig, left, top, name):
-    fig.text(left,top,name,fontsize=10.1,weight="bold",va="top")
+def axis(fig, x, y, width, height, grid="y"):
+    h = fig.get_figheight()*72
+    a = fig.add_axes([x/W, 1-(y+height)/h, width/W, height/h])
+    if grid:
+        a.grid(axis=grid)
+    return a
+
+
+def note(fig, x, y, label, size=8.3, color=INK, bold=False, ha="left", **kw):
+    return fig.text(x/W, 1-y/(fig.get_figheight()*72), label, fontsize=size, color=color,
+                    fontweight="bold" if bold else "normal", va="center", ha=ha, **kw)
+
+
+def title(fig, x, y, letter, name):
+    note(fig, x, y, letter, 10, bold=True)
+    note(fig, x+14, y, name, 9.25, bold=True)
 
 
 def save(fig, stem):
-    for ext in ("pdf","svg"):
-        meta = {"CreationDate":None} if ext == "pdf" else {"Date":None}
-        dest = OUT / f"{stem}.{ext}"
-        fig.savefig(dest, metadata=meta)
-        if ext == "svg":
-            lines = dest.read_text(encoding="utf8").splitlines()
-            dest.write_text("".join(line.rstrip() + "\n" for line in lines), encoding="utf8")
+    fig.canvas.draw()
+    box = fig.get_tightbbox(fig.canvas.get_renderer())
+    assert min(box.x0, box.y0, fig.get_figwidth()-box.x1, fig.get_figheight()-box.y1) > -.015, (stem, box)
+    fig.savefig(OUT/(stem+".pdf"), metadata={"CreationDate": None, "ModDate": None, "Title": stem})
+    svg = OUT/(stem+".svg")
+    fig.savefig(svg, metadata={"Date": None, "Title": stem})
+    # Matplotlib leaves spaces before line breaks in multiline path data.
+    lines = svg.read_text(encoding="utf8").splitlines()
+    svg.write_text("\n".join(line.rstrip() for line in lines)+"\n", encoding="utf8")
     plt.close(fig)
+    print(stem)
 
 
-def grid(ax, axis="y"):
-    ax.grid(axis=axis,color=GRID,lw=.52)
-    ax.yaxis.set_minor_locator(NullLocator())
+def key(i):
+    color, shape, style, fill = STYLES[i]
+    return dict(color=color, marker=shape, ls=style, mfc=color if fill else "white")
 
 
-def trend(ax, x, grouped, style, label, **kw):
-    col,mark,ls = STYLE[style]
-    lo,mid,hi = np.array([np.percentile(v,[25,50,75]) for v in grouped]).T
-    ax.errorbar(x,mid,[mid-lo,hi-mid],marker=mark,color=col,ls=ls,
-                lw=1.15,capsize=1.6,elinewidth=.78,markeredgewidth=.85,
-                mfc="white" if style%2 else col,label=label,**kw)
+def trend(a, xs, groups, style=0, label="", fun=None, band=True, **kw):
+    q = np.array([np.quantile(group, [.25,.5,.75]) for group in groups]).T
+    lo, mid, hi = fun(q) if fun is not None else q
+    if band:
+        a.fill_between(xs, lo, hi, facecolor=STYLES[style][0], alpha=.16, lw=0)
+    a.plot(xs, mid, label=label, **key(style), **kw)
 
 
-def treewidth():
-    random = defaultdict(list)
+def log_ticks(a, axis_name, ticks, labels=None):
+    getattr(a, "set_"+axis_name+"scale")("log")
+    axis_obj = getattr(a, axis_name+"axis")
+    axis_obj.set_minor_locator(NullLocator())
+    getattr(a, "set_"+axis_name+"ticks")(ticks, ticks if labels is None else labels)
+
+
+def hline(a, val=1):
+    a.axhline(val, lw=.8, color=SLATE, ls=(0, (3, 2)), zorder=1)
+
+
+def compilation():
+    kernels = defaultdict(dict)
+    for r in records(ENV/"v3a_sp_raw.csv"):
+        if r["family"] == "TTSP":
+            assert r["status"] == "ok"
+            kernels[int(r["V"]), r["replicate"], r["graph_sha256"]][r["method"]] = float(r["kernel_ms"])
+    times = defaultdict(list)
+    for (n, _, _), t in kernels.items():
+        times[n].append(t["EnvDP-Exact"]/t["SP-EnvDP"])
+    assert len(times) == 8 and all(len(x)==30 for x in times.values())
+    peaks = defaultdict(list)
+    tests = defaultdict(int)
+    for r in records(ENV/"v3b_r2_raw.csv"):
+        if r["family"] == "SUBSET-SUM":
+            idx = int(r["parameter"]), r["method"]
+            tests[idx] += 1
+            if r["status"] == "ok":
+                peaks[idx].append(int(r["peak_states"]))
+            else:
+                assert r["method"] == "Exact" and r["status"] == "timeout"
+    ns = sorted({n for n, method in tests})
+    assert len(tests)==24 and set(tests.values())=={10} and len(ns)==8
+    fig = canvas(165)
+    title(fig, 3, 8, "a", "One deletion on TTSP networks")
+    title(fig, 213, 8, "b", "Two deletions on subset-sum networks")
+    a = axis(fig, 35, 27, 152, 106)
+    b = axis(fig, 253, 31, 208, 26, None)
+    c = axis(fig, 253, 74, 208, 59)
+    vs = sorted(times)
+    hline(a)
+    trend(a, vs, [times[n] for n in vs], 2)
+    log_ticks(a, "x", [32, 128, 512, 4096])
+    a.set(xlabel=r"Vertices  $V$", ylabel="Kernel time ratio   Exact / SP", ylim=(0,None))
+    a.text(.04, .95, "Median and Q1–Q3", va="top", transform=a.transAxes, fontsize=8.1)
+    x = np.arange(len(ns))
+    count = np.array([len(peaks[n, "Exact"]) for n in ns])
+    assert sum(10-count)==38
+    b.bar(x, count, .69, color=BLUE, label="Exact completed")
+    b.bar(x, 10-count, .69, bottom=count, facecolor=MIST, hatch="////", ec=SLATE, lw=.45, label="Timeout")
+    b.set(ylim=(0,10), yticks=[0,5,10], xticks=[], ylabel="Runs")
+    b.legend(ncol=2, loc="lower center", bbox_to_anchor=(.5,1.14))
+    for i, method, offset in [(0,"Exact",0), (1,"FPTAS(0.1)",-.12), (3,"FPTAS(0.05)",.12)]:
+        valid = [j for j,n in enumerate(ns) if peaks[n,method]]
+        groups = [peaks[ns[j],method] for j in valid]
+        assert all(len(set(g))==1 for g in groups)
+        label = ["Exact",r"$\epsilon=0.10$","",r"$\epsilon=0.05$"][i]
+        trend(c, np.array(valid)+offset, groups, i, label, band=False, ms=3.6)
+    c.set_yscale("log")
+    c.set(ylim=(1.8,36000), yticks=[10,100,1000,10000], xticks=x,
+          xticklabels=ns, xlabel="Stages", ylabel="Peak states")
+    c.legend(ncol=3, loc="lower center", bbox_to_anchor=(.5,1.06), handlelength=1.35)
+    for ax in (b,c):
+        ax.set_xlim(-.6,7.6)
+    save(fig, "fig03_compilation")
+
+
+def budget():
+    draws = defaultdict(list)
     for r in records(TW/"v3c_tw_random_raw.csv"):
-        random[int(r["m"]),int(r["s"])].append((int(r["tw_ub"]),int(r["B"])))
-    general = {r["target_sha256"]:int(r["B"]) for r in records(TW/"v3c_tw_explicit.csv") if r["s"]=="1"}
-    relative = {(r["family"],int(r["m"])):int(r["B"])/general[r["target_sha256"]]
-                for r in records(TW/"v3c_tw_collapse.csv")}
-    assert sum(map(len,random.values()))==260 and len(relative)==16
-    fig=canvas(169)
-    title(fig,.005,.99,"(a)  Sharing counters across pieces")
-    title(fig,.532,.99,"(b)  The same target, two constructions")
-    a,b=fig.subplots(1,2)
-    fig.subplots_adjust(left=.092,right=.984,bottom=.20,top=.805,wspace=.36)
-    ms=[16,32,64,128]
-    for i,m in enumerate(ms):
-        series=[random[key] for key in sorted(random) if key[0]==m]
-        trend(a,[median(v for v,_ in group) for group in series],
-              [[B for _,B in group] for group in series],i,rf"$m={m}$")
-    a.set(xscale="log",yscale="log",xlabel="Certified treewidth upper bound",ylabel="Budget  V + E")
-    a.set_xticks([4,8,16,32,64,128],["4","8","16","32","64","128"])
-    a.set_ylim(450,165000)
-    a.xaxis.set_minor_locator(NullLocator())
-    for i,(name,txt) in enumerate([("zero","Zero"),("square","Square"),("rotation","Rotation"),("sha256","SHA-256")]):
-        col,mk,ls=STYLE[i]
-        b.plot(range(4),[relative[name,m] for m in ms],marker=mk,ls=ls,color=col,label=txt,
-               mfc="white" if i%2 else col)
-    b.axhline(1,color=GRAY,ls=(0,(3,2)),lw=.75)
-    b.set_xticks(range(4),ms)
-    b.set(xlabel="Number of pieces  m",ylabel="Specialized / block budget",ylim=(.18,max(relative.values())+.13))
-    for ax in (a,b):
-        grid(ax)
-        ax.legend(loc="lower center",bbox_to_anchor=(.5,1.018),ncol=4,columnspacing=.7,
-                  handlelength=1.1,handletextpad=.35,borderaxespad=0,borderpad=0,fontsize=8)
-    save(fig,"fig03_sharing")
+        w = int(r["tw_ub"])
+        assert w == min(int(r["explicit_tw_ub"]), int(r["minfill_tw_ub"]))
+        draws[int(r["m"]), int(r["s"])].append((w, int(r["B"])))
+    general = {r["target_sha256"]:int(r["B"]) for r in records(TW/"v3c_tw_explicit.csv")
+               if r["s"]=="1" and r["response_match"]=="1"}
+    special = {(r["family"], int(r["m"])):int(r["B"])/general[r["target_sha256"]]
+               for r in records(TW/"v3c_tw_collapse.csv") if r["response_match"]=="1"}
+    assert len(draws)==26 and all(len(g)==10 for g in draws.values()) and len(special)==16
+    fig = canvas(154)
+    title(fig, 3, 8, "a", "Block size and elimination width")
+    title(fig, 242, 8, "b", "Specialized constructions")
+    a = axis(fig, 39, 37, 183, 86)
+    b = axis(fig, 278, 37, 182, 86)
+    ms = sorted({m for m,s in draws})
+    for i, m in enumerate(ms):
+        cells = [draws[idx] for idx in sorted(draws) if idx[0]==m]
+        xs = [median(w for w,B in group) for group in cells]
+        trend(a, xs, [[B for w,B in group] for group in cells], i, rf"$m={m}$")
+    log_ticks(a, "x", [4,8,16,32,64,128])
+    a.set(yscale="log", xlabel="Treewidth upper bound", ylabel=r"Budget  $V+E$",
+          ylim=(420,192000), xlim=(2.45,175))
+    a.yaxis.set_minor_locator(NullLocator())
+    a.text(4.65,111000, r"$s=1$", va="bottom", color=PURPLE)
+    a.text(135,5700, r"$s=128$", ha="right", va="top", color=PURPLE)
+    labels = [("zero","Zero"),("square","Square"),("rotation","Rotation"),("sha256","SHA-256")]
+    for i,(family, label) in enumerate(labels):
+        b.plot(np.arange(4)+[0,-.047,.047,0][i], [special[family,m] for m in ms], label=label, **key(i))
+    hline(b)
+    b.set(xticks=range(4), xticklabels=ms, xlabel=r"Pieces  $m$", ylabel=r"Budget relative to $s=1$",
+          ylim=(.18, max(special.values())+.12))
+    for a1 in (a, b):
+        a1.legend(loc="lower center", bbox_to_anchor=(.5,1.085), ncol=4,
+                  columnspacing=.78, handlelength=1.3, handletextpad=.36)
+    save(fig, "fig04_budget")
 
 
-def capacity():
-    # Closed forms and rounded, outward-facing bounds of Theorems 17--19.
-    g=math.log2(5)/11
-    fig=canvas(142)
-    title(fig,.006,.99,"(a)  Path growth")
-    title(fig,.32,.99,"(b)  Prefix capacity")
-    title(fig,.689,.99,"(c)  Separation")
-    a=fig.add_axes([.105,.22,.177,.565])
-    b=fig.add_axes([.403,.22,.232,.565])
-    c=fig.add_axes([.774,.22,.204,.565])
-    for ax,names,limits in [(a,["TTSP","Planar","tw ≤ 3","DAG"],(.204,.24)),
-                            (b,["TTSP","Planar","tw ≤ 8","tw ≤ 10","DAG"],(.315,.477)),
-                            (c,["TTSP",r"$2\gamma_{\mathcal{S}}$","tw ≤ 8"],(.42142,.42336))]:
-        ax.set_yticks(range(len(names)),names)
-        ax.set_ylim(len(names)-.5,-.5)
-        ax.set_xlim(limits)
+def rates():
+    import json
+    certs = json.loads((ROOT/"certificates/round2_probeB_ttsp_hierarchy/bounded_verify.json").read_text())
+    gamma = math.log2(5)/11
+    full = math.log2(5)/10
+    cert = {}
+    for r in certs:
+        if r["q"] == 9 and r["width"] in (8,10):
+            v = 2*float(r["entropy"])/(10*r["q"]+2*float(r["mean_taps"])+2*float(r["mean_collision"]))
+            assert abs(v-float(r["rate"])) < 1e-14
+            cert[r["width"]] = math.floor(1e10*v)/1e10
+    # Bounds rounded towards the weaker side. See Theorem 19 and Supplement E.
+    cap = .42170436
+    assert (2-.0022)*gamma < cap < 2*gamma < cert[8] < cert[10]
+    fig = canvas(145)
+    title(fig, 3, 8, "a", "Path rate")
+    title(fig, 147, 8, "b", "Prefix capacity")
+    title(fig, 311, 8, "c", "Separation near " + r"$2\gamma_{\mathcal{S}}$")
+    a = axis(fig, 41, 23, 85, 88, "x")
+    b = axis(fig, 151, 23, 137, 88, "x")
+    c = axis(fig, 350, 23, 110, 88, None)
+    classes = ["TTSP", "Planar", "tw ≤ 8", "tw ≤ 10", "DAG"]
+    for ax, labels, limits in [(a,classes,(.206,.237)), (b,[""]*5,(.315,.479)),
+                               (c,["TTSP",r"$2\gamma_{\mathcal{S}}$","tw ≤ 8"],(.4214,.4234))]:
+        ax.set(yticks=range(len(labels)), yticklabels=labels, ylim=(len(labels)-.5,-.5), xlim=limits)
         ax.spines["left"].set_visible(False)
         ax.tick_params(axis="y",length=0)
-        grid(ax,"x")
-    for i,v in enumerate([g]+[math.log2(5)/10]*3):
-        a.plot(v,i,marker="D",color=BLUE,ms=5)
-    a.set_xticks([.21,.22,.23,.24])
-    b.set_xticks([.32,.36,.40,.44])
-    c.set_xticks([.4215,.4225,.4233])
-    def bound(ax,x,y,sign):
-        width=np.ptp(ax.get_xlim())
-        col=TEAL if sign>0 else RED
-        ax.plot(x,y,"|",color=col,ms=7,mew=1.25)
-        ax.annotate("",(x+sign*width*.116,y),(x,y),
-                    arrowprops=dict(arrowstyle="-|>",color=col,lw=1.0,shrinkA=0,shrinkB=0))
-    b.hlines(0,.3289303997,.42170436,color=LIGHT,lw=1.4)
-    for x,y in [(.3289303997,0),(.3825422658,1),(.4230640031,2),(.4266129608,3)]:
-        bound(b,x,y,1)
-    bound(b,.42170436,0,-1)
-    b.plot(math.log2(5)/5,4,"D",color=BLUE,ms=5)
-    c.axvline(2*g,color=GRAY,lw=.75,ls="--",ymin=.22,ymax=.78)
-    c.plot(2*g,1,"D",ms=4,color=GRAY)
-    bound(c,.42170436,0,-1)
-    bound(c,.4230640031,2,1)
-    c.text(.4218,0,"< 0.42170436",color=RED,va="center",fontsize=8.5,bbox=dict(fc="white",ec="none",pad=.3))
-    c.text(.42293,2,"> 0.423064",ha="right",va="center",color=TEAL,fontsize=8.5,bbox=dict(fc="white",ec="none",pad=.3))
-    fig.text(.5,.022,"Logarithmic growth per unit of budget (base 2)",ha="center",color=GRAY)
-    save(fig,"fig05_capacity")
+        for i in range(0,len(labels),2):
+            ax.axhspan(i-.48,i+.48,fc=MIST,ec="none",zorder=-1)
+    a.set_xticks([.21,.22,.23])
+    b.set_xticks([.32,.36,.40,.44,.48])
+    c.set_xticks([.4215,.42225,.423],["0.4215","0.42225","0.4230"])
+    for i in range(5):
+        a.plot(gamma if not i else full,i,"D",ms=5,c=BLUE)
+    def bound(ax, x, y, right):
+        d = np.ptp(ax.get_xlim())*.127 * (1 if right else -1)
+        col = TEAL if right else RED
+        ax.plot(x,y,marker="|",c=col,ms=7,mew=1.2)
+        ax.annotate("", (x+d,y), (x,y),
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=1.2, shrinkA=0, shrinkB=0))
+    for i,x in enumerate([.3289303997,.3825422658,cert[8],cert[10]]):
+        bound(b,x,i,True)
+    bound(b,cap,0,False)
+    b.plot(2*full,4,"D",ms=5,c=BLUE)
+    c.axvline(2*gamma,color=SLATE,lw=.8,ls="--",zorder=1)
+    c.plot(2*gamma,1,"D",ms=4,c=SLATE)
+    bound(c,cap,0,False)
+    bound(c,cert[8],2,True)
+    for x,y,s,col,ha in [(.42180,0,"< 0.42170436",RED,"left"), (.42297,2,"≥ 0.4230640031",TEAL,"right")]:
+        c.text(x,y,s,va="center",ha=ha,c=col,fontsize=8.3,bbox=dict(fc=MIST,ec="none",pad=.25))
+    note(fig, W/2, 137, "Bits per unit of vertex-plus-edge budget", 8.7, ha="center")
+    save(fig,"fig06_rates")
 
 
-def benchmarks():
-    counts=defaultdict(dict)
-    for r in records(ENV/"v3a_sp_raw.csv"):
-        if r["family"]=="TTSP":
-            counts[int(r["V"]),r["replicate"],r["graph_sha256"]][r["method"]]=float(r["kernel_ms"])
-    speeds=defaultdict(list)
-    for (n,_,_),r in counts.items():
-        speeds[n].append(r["EnvDP-Exact"]/r["SP-EnvDP"])
-    peak=defaultdict(list)
-    for r in records(ENV/"v3b_r2_raw.csv"):
-        if r["family"]=="SUBSET-SUM" and r["status"]=="ok":
-            peak[int(r["parameter"]),r["method"]].append(int(r["peak_states"]))
-    fig=canvas(153)
-    a,b,c=fig.subplots(1,3)
-    fig.subplots_adjust(left=.065,right=.985,wspace=.39,top=.782,bottom=.227)
-    for x,name in zip([.003,.341,.679],["(a)  TTSP speedup","(b)  Completed runs","(c)  Peak states"]):
-        title(fig,x,.99,name)
-    vs=sorted(speeds)
-    assert all(len(speeds[v])==30 for v in vs)
-    trend(a,range(len(vs)),[speeds[v] for v in vs],2,"Exact / SP")
-    a.set_xticks([0,2,4,7],[vs[i] for i in [0,2,4,7]])
-    a.set_ylim(bottom=0)
-    a.set_xlabel("Vertices")
-    a.axhline(1,ls="--",color=GRAY,lw=.7)
-    ns=sorted({n for n,_ in peak})
-    x=np.arange(len(ns))
-    exact=np.array([len(peak[n,"Exact"]) for n in ns])
-    assert sum(10-exact)==38
-    b.bar(x,exact,.7,color=BLUE)
-    b.bar(x,10-exact,.7,bottom=exact,color=GRID,hatch="//",edgecolor=GRAY,lw=.45)
-    b.set_ylim(0,10)
-    b.set_yticks([0,5,10])
-    c.set_yscale("log")
-    for i,method in enumerate(["Exact","FPTAS(0.1)","FPTAS(0.05)"]):
-        valid=[j for j,n in enumerate(ns) if peak[n,method]]
-        trend(c,np.array(valid)+(i-1)*.12,[peak[ns[j],method] for j in valid],i,method,ms=3.4)
-    c.set_ylim(1,50000)
-    c.set_yticks([1,100,10000])
-    for ax in (b,c):
-        ax.set_xticks(x,ns)
-        ax.set_xlabel("Subset sum stages  n")
-    for ax in (a,b,c):
-        grid(ax)
-    c.text(3.6,60,"Exact",color=BLUE,fontsize=8.4)
-    c.text(2.6,8,"Both tolerances",color=TEAL,fontsize=8.3)
-    for xx,txt in [(.173,"Time ratio  Exact / SP"),(.5,"Exact and timeouts (hatched)"),(.837,"Completed runs only")]:
-        fig.text(xx,.835,txt,ha="center",fontsize=8.6,color=GRAY)
-    save(fig,"fig06_audits")
+def swarm(xs, scale, depth=13):
+    """Place centred dots without shifting any measured x coordinate."""
+    placed = []
+    for x in xs:
+        xp = x*scale
+        spans = np.array([(xp-x0)**2+(np.arange(-depth,depth+1)*.5-y0)**2
+                          for x0,y0 in placed])
+        offsets = np.arange(-depth,depth+1)*.5
+        if not placed:
+            y = 0
+        else:
+            quality = np.minimum(spans.min(axis=0), 2.42**2)-np.abs(offsets)*.015
+            y = offsets[np.argmax(quality)]
+        placed.append((xp,y))
+    return np.array([y for _,y in placed])
 
 
-def placement():
-    data=defaultdict(list)
-    counts=defaultdict(int)
+def layouts():
+    values = defaultdict(list)
+    correct = defaultdict(dict)
     for r in records(ANALYSIS/"pairs.csv"):
         if r["eta"]=="0.15":
-            data[r["family"],int(r["V"])].append(math.log2(int(r["one_priority"])/int(r["one_uniform"])))
+            values[r["family"],int(r["V"])].append(math.log2(int(r["one_priority"])/int(r["one_uniform"])))
     for r in records(ANALYSIS/"corridors.csv"):
         if r["eta"]=="0.15":
-            counts[int(r["V"])]+=int(r["feasible"])
-    fig=canvas(166)
-    a,b=fig.subplots(1,2)
-    fig.subplots_adjust(left=.077,right=.882,bottom=.178,top=.824,wspace=.365)
-    for col,(fam,ax) in enumerate(zip(["G1","G2"],[a,b])):
-        title(fig,.004+col*.477,.99,["(a)  G1   Arterial grids","(b)  G2   Interchanges in series"][col])
-        vs=sorted(n for f,n in data if f==fam)
-        ax.set_yticks(range(len(vs)),[f"{n:,}" for n in vs])
-        ax.tick_params(axis="y",length=0)
-        ax.spines["left"].set_visible(False)
-        ax.set_ylim(5.55,-.55)
-        ax.set_xlim([(-5,23),(-5,90)][col])
-        ax.axvline(0,color=GRAY,lw=.85,ls=(0,(3,2)))
-        for j,v in enumerate(vs):
-            ds=data[fam,v]
-            assert len(ds)==20
-            lo,m,hi=np.percentile(ds,[25,50,75])
-            ax.axhline(j,lw=.5,color=GRID)
-            ax.scatter(ds,j+np.linspace(-.24,.24,20),s=6.5,facecolors="none",edgecolors=GRAY,lw=.55)
-            color=BLUE if m<0 else RED
-            ax.plot([lo,hi],[j,j],color=color,lw=2.4,solid_capstyle="butt")
-            ax.plot(m,j,marker="D",ms=4.5,mfc=color,mec="white",mew=.5)
-            if col:
-                ax.text(1.19,j,f"{counts[v]} / 20",transform=ax.get_yaxis_transform(),
-                        ha="center",va="center",color=TEAL,weight="bold")
-    fig.text(.946,.861,"Correctable",ha="center",color=TEAL,weight="bold",size=8.5)
-    fig.text(.48,.016,r"Single-deletion ambiguity     $\log_2$(path priority / uniform)",ha="center")
-    for xx in (.034,.511):
-        fig.text(xx,.857,"Vertices",ha="center",size=8.2,color=GRAY)
-    save(fig,"fig08_placement")
+            ok = int(r["sensors"]) >= int(r["threshold"])
+            assert ok == int(r["feasible"])
+            correct[int(r["V"])][r["rep"]] = int(ok)
+    assert len(values)==12 and all(len(v)==20 for v in values.values())
+    fig = canvas(186)
+    title(fig, 3, 8, "a", "G1   Arterial grids")
+    title(fig, 225, 8, "b", "G2   Serial corridors")
+    note(fig, 441, 8, "Feasible", 8.7, bold=True, ha="center")
+    for j, (fam, lim, ticks) in enumerate([("G1",(-4,23),[-4,0,4,8,12,16,20]),
+                                             ("G2",(-5,90),[0,20,40,60,80])]):
+        a = axis(fig, 35+222*j, 22, 176 if not j else 154, 132, None)
+        color = BLUE if not j else TEAL
+        vs = sorted(n for f,n in values if f==fam)
+        a.set(xlim=lim, ylim=(5.5,-.5), yticks=range(6), yticklabels=[f"{n:,}" for n in vs],
+              xticks=ticks, xlabel=r"$\log_2$  (priority / uniform)")
+        a.tick_params(axis="y",length=0)
+        a.spines["left"].set_visible(False)
+        a.axvline(0,ls=(0,(3,2)),lw=.8,c=INK,zorder=1)
+        for i,n in enumerate(vs):
+            xs = sorted(values[fam,n])
+            if i%2==0:
+                a.axhspan(i-.49,i+.49,fc=MIST,ec="none",zorder=-1)
+            dx = a.bbox.width*72/fig.dpi/np.ptp(lim)
+            dy = swarm(xs,dx,14)
+            a.scatter(xs,i-.12+dy/22,edgecolors=color,c="none",s=4.3,lw=.55,zorder=2)
+            l,m,u = np.quantile(xs,[.25,.5,.75])
+            a.plot([l,u],[i+.32]*2,lw=2,color=color,solid_capstyle="round")
+            a.plot(m,i+.32,marker="D",ms=4.4,c=INK,mec="white",mew=.55)
+            if j:
+                assert len(correct[n])==20
+                note(fig,441,33+i*22,f"{sum(correct[n].values())} / 20",8.6,TEAL,True,"center")
+    save(fig,"fig08_layouts")
 
 
-def phase():
-    values=defaultdict(list)
-    source=ROOT/"synthesis_and_treewidth/synthesis/results/sharing_pairs.csv"
-    for r in records(source):
-        values[int(r["m"]),int(r["ell"])].append(Fraction(r["radix_over_group"]))
-    assert len(values)==60 and all(len(v)==10 for v in values.values())
-    ms=sorted({m for m,l in values})
-    bits=sorted({l for m,l in values})
-    a=np.array([[float(median(values[m,l])) if (m,l) in values else np.nan for l in bits] for m in ms])
-    fig=canvas(188)
-    ax=fig.add_axes([.082,.17,.775,.775])
-    cmap=LinearSegmentedColormap.from_list("ratio",[BLUE,"#F9F9F5",RED])
-    scale=np.nanmax(np.abs(np.log2(a)))
-    heat=ax.imshow(np.log2(a),norm=TwoSlopeNorm(0,-scale,scale),cmap=cmap,aspect="auto")
+def intervals():
+    def ident(r):
+        return (r["family"],int(r["V"]),Q(r["eta"]),int(r["rep"]))
+    fixed = {ident(r):tuple(Q(int(r[m+"_priority"]),int(r[m+"_uniform"])) for m in ("two","weighted"))
+             for r in records(ANALYSIS/"pairs.csv")}
+    groups = defaultdict(dict)
+    for r in records(ANALYSIS/"continuations.csv"):
+        family,n,eta,rep = ident(r)
+        if (family,n,r["r"])!=("G1",132,"2"):
+            continue
+        lo,hi = Q(r["lower"]),Q(r["upper"])
+        h,w = fixed[ident(r)]
+        assert lo <= min(h,w) <= max(h,w) <= hi
+        groups[eta][rep] = (lo,hi,h,w)
+    assert len(groups)==3 and all(set(g)==set(range(20)) for g in groups.values())
+    fig = canvas(224)
+    for j,eta in enumerate(sorted(groups)):
+        x0 = 25+151*j
+        a = axis(fig,x0,36,130,151,"y")
+        title(fig,x0-3,8,"abc"[j],rf"$\eta = {float(eta):.2f}$")
+        series = groups[eta]
+        rev = sum(l<1<u for l,u,h,w in series.values())
+        note(fig, x0+128, 8, f"{rev} of 20", 8.8, BLUE, True,"right")
+        a.set(xlim=(-3.2,3.4),ylim=(19.65,-.65),yticks=range(20),xticks=[-3,-2,-1,0,1,2,3],
+              xticklabels=["⅛","¼","½","1","2","4","8"])
+        a.set_yticklabels([str(i+1) for i in range(20)] if not j else [""]*20)
+        a.tick_params(axis="y",labelsize=7.55,length=0,pad=4)
+        a.spines["left"].set_visible(False)
+        a.grid(axis="y",lw=.26,alpha=.78)
+        a.axvline(0,color=INK,lw=.85,ls=(0,(3,2)),zorder=1)
+        for i in range(20):
+            low,high,h,w = series[i]
+            flips = low<1<high
+            col = BLUE if flips else "#748696"
+            lo,hi,p,q = map(math.log2,[low,high,h,w])
+            a.plot([lo,hi],[i,i],lw=1.15 if flips else .7,color=col,ls="-" if flips else "--",
+                   marker="|",ms=3.8,mew=.8,zorder=2)
+            a.plot(p,i-.145, "o", ms=3.2, color=INK, mew=.4, zorder=4)
+            a.plot(q,i+.145, "^", ms=3.8, color=RED, mfc="white", mew=.87, zorder=5)
+            if min(h,w)<1<max(h,w):
+                a.plot(3.75,i,"s",ms=3.25,c=RED,mew=0,clip_on=False)
+        note(fig, x0+65, 25, "Priority / uniform", 8.5, ha="center")
+    handles = [Line2D([],[],color=BLUE,marker="|",ms=5,lw=1.2),
+               Line2D([],[],color="#748696",ls="--",lw=.85),
+               Line2D([],[],color=INK,marker="o",ms=3.4,ls="none"),
+               Line2D([],[],color=RED,marker="^",ms=4.5,mfc="white",ls="none"),
+               Line2D([],[],color=RED,marker="s",ms=3,ls="none")]
+    fig.legend(handles,["Reversal","One side",r"$H_2$",r"$W_2$","Opposite fixed rankings"],
+               loc="center",bbox_to_anchor=(.5,.041),ncol=5,handlelength=1.5,columnspacing=1.4)
+    save(fig,"fig09_intervals")
+
+
+def radix():
+    cells = defaultdict(list)
+    for r in records(ROOT/"synthesis_and_treewidth/synthesis/results/sharing_pairs.csv"):
+        val = Q(int(r["B_radix"]),int(r["B_group"]))
+        assert val==Q(r["radix_over_group"])
+        cells[int(r["m"]),int(r["ell"])].append(val)
+    assert len(cells)==60 and all(len(v)==10 for v in cells.values())
+    ms = sorted({m for m,l in cells})
+    bits = sorted({l for m,l in cells})
+    data = np.array([[math.log2(median(cells[m,l])) if (m,l) in cells else np.nan
+                      for l in bits] for m in ms])
+    fig = canvas(179)
+    a = axis(fig,39,10,341,135,None)
+    a.spines[:].set_visible(False)
+    a.tick_params(length=0)
+    cmap = LinearSegmentedColormap.from_list("ratio",[BLUE, "#FAFBFD", RED],N=257)
+    heat = a.pcolormesh(data,vmin=-.6,vmax=.6,cmap=cmap,lw=.65,edgecolors="white")
+    a.set(xticks=np.arange(len(bits))+.5,xticklabels=bits,xlabel=r"Bit length  $\ell$",
+          yticks=np.arange(len(ms))+.5,yticklabels=ms,ylabel=r"Pieces  $m$",ylim=(len(ms),0))
     for i,m in enumerate(ms):
         for j,l in enumerate(bits):
-            v=a[i,j]
-            if np.isnan(v):
-                ax.add_patch(Rectangle((j-.5,i-.5),1,1,hatch="///",edgecolor=LIGHT,fc="white",lw=.3))
+            if np.isnan(data[i,j]):
+                a.add_patch(plt.Rectangle((j,i),1,1,ec="white",fc=MIST,lw=.65))
+                a.plot([j+.26,j+.74],[i+.9,i+.1],lw=.7,c=SLATE)
                 continue
-            raw=values[m,l]
-            sym="*" if min(raw)<1<max(raw) else ("†" if 1 in raw else "")
-            dark=abs(math.log2(v))/scale>.65
-            ax.text(j,i,f"{v:.3f}"+sym,ha="center",va="center",color="white" if dark else INK,fontsize=8.9)
-    ax.set_xticks(range(len(bits)),bits)
-    ax.set_yticks(range(len(ms)),ms)
-    ax.set(xlabel=r"Coefficient length  $\ell$ (bits)",ylabel="Active pieces  m")
-    ax.set_xticks(np.arange(len(bits)-1)+.5,minor=True)
-    ax.set_yticks(np.arange(len(ms)-1)+.5,minor=True)
-    ax.tick_params(which="minor",length=0)
-    ax.grid(which="minor",lw=.6,color="white")
-    cb=fig.colorbar(heat,cax=fig.add_axes([.888,.17,.018,.775]))
-    cb.set_label(r"$\log_2$ budget ratio")
-    save(fig,"sf02_ratio")
+            g = cells[m,l]
+            if min(g)<1<max(g):
+                a.plot(j+.5,i+.5,"o",ms=5.6,mfc="white",mec=INK)
+            if 1 in g:
+                a.plot(j+.5,i+.5,"s",ms=4.7,mfc="white",mec=INK)
+            # Exact boundary between the two signs in the observed matrix.
+            if j and data[i,j]*data[i,j-1]<0:
+                a.plot([j,j],[i,i+1],lw=1.35,c=INK)
+            if i and data[i,j]*data[i-1,j]<0:
+                a.plot([j,j+1],[i,i],lw=1.35,c=INK)
+    cax = axis(fig,396,28,10,98,None)
+    cb = fig.colorbar(heat, cax=cax, ticks=[-.6,-.3,0,.3,.6])
+    cb.solids.set_rasterized(False)
+    cb.solids.set_edgecolor("face")
+    cb.outline.set_visible(False)
+    cb.ax.tick_params(length=1.8)
+    cb.set_label(r"$\log_2 M$")
+    note(fig,396,14,"Grouping",8.4,RED,True)
+    note(fig,396,141,"Radix",8.4,BLUE,True)
+    save(fig,"sf03_radix")
 
 
-def layers():
-    def product(b,r):
-        q,t=divmod(b,r)
+def switches():
+    def prod(b,r):
+        if b<0:
+            return 0
+        q,t = divmod(b,r)
         return (q+1)**(r-t)*(q+2)**t
-    fig=canvas(147)
-    axes=fig.subplots(1,2,sharey=True)
-    fig.subplots_adjust(left=.09,right=.977,wspace=.108,bottom=.21,top=.83)
-    for j,(r,ax) in enumerate(zip([2,3],axes)):
-        title(fig,.005+.505*j,.98,["(a)  Two deletions","(b)  Three deletions"][j])
-        bs=range(0,17)
-        ratios=[max(math.comb(b,r),product(b-1,r) if b else 0)/product(b,r) for b in bs]
-        first=next(b for b,y in enumerate(ratios) if y>1)
-        col,mk,ls=STYLE[j]
-        ax.axhline(1,color=GRAY,ls="--",lw=.8)
-        ax.axvline(first,color=GRAY,ls=":",lw=.7)
-        ax.plot(bs,ratios,color=col,marker=mk,ms=3.3)
-        ax.annotate(["21 / 20","56 / 48"][j],(first,ratios[first]),(first-4,1.7),
-                    arrowprops=dict(arrowstyle="->",color=col,lw=.8),ha="center",color=col)
-        ax.text(.95,.08,["Limit  2","Limit  9/2"][j],ha="right",transform=ax.transAxes,color=GRAY)
-        ax.set_xticks(sorted(set([0,4,first,8,12,16])))
-        ax.set(xlabel=r"Cycle rank  $b$",ylim=(-.1,2.9))
-        grid(ax)
-    axes[0].set_ylabel(r"Capacity ratio  $H_F^{(r)} / H_0^{(r)}$")
-    save(fig,"sf03_layers")
+    fig = canvas(164)
+    bs = np.arange(17)
+    for j,r in enumerate([2,3]):
+        title(fig, 3+232*j, 8, "ab"[j], ["Two deletions","Three deletions"][j])
+        a = axis(fig, 35+219*j, 41, 202, 93)
+        den = np.array([prod(int(b),r) for b in bs])
+        binom = np.array([math.comb(int(b),r) for b in bs])
+        single = np.array([prod(int(b)-1,r) for b in bs])
+        best = np.maximum(single,binom)/den
+        first = int(bs[best>1][0])
+        hline(a)
+        a.axvline(first, color=SLATE, lw=.76, ls=":")
+        a.plot(bs, single/den, color=BLUE, lw=1, ls="--")
+        a.plot(bs, binom/den, color=RED, lw=1, ls="-.")
+        for ix,vals,style in [(binom<=single,single,0),(binom>=single,binom,1)]:
+            a.plot(bs[ix],(vals/den)[ix],lw=0,ms=4.2,**key(style))
+        equal = binom==single
+        a.plot(bs[equal],best[equal],"o",ms=1.75,mew=0,c=BLUE)
+        a.plot(first,best[first],marker="o",c="none",mec=INK,mew=.83,ms=8)
+        a.annotate(f"{binom[first]} / {den[first]}", (first,best[first]),(first-3.4,1.90),
+                   arrowprops=dict(arrowstyle="-",color=INK,lw=.78,shrinkB=5),ha="center",fontsize=8.6)
+        a.text(.96,.08,[r"$R\ \to\ 2$",r"$R\ \to\ 9/2$"][j],ha="right",
+               transform=a.transAxes,color=INK,fontsize=10)
+        a.set(xticks=range(0,17,2), yticks=[0,1,2], ylim=(-.13,2.92),xlim=(-.46,16.46),
+              xlabel=r"Cycle rank  $b$")
+        if not j:
+            a.set_ylabel(r"Ratio to $P_r(b)$")
+        else:
+            a.tick_params(axis="y",left=False,labelleft=False)
+    fig.legend([Line2D([],[],**key(0)), Line2D([],[],**key(1))],
+               [r"$P_r(b-1) / P_r(b)$",r"$\binom{b}{r} / P_r(b)$"],
+               loc="center",bbox_to_anchor=(.50,.837),ncol=2,fontsize=9.4,columnspacing=3)
+    save(fig,"sf04_switches")
+
+
+def coverage():
+    groups = defaultdict(list)
+    for r in records(ROAD/"instances.csv"):
+        if r["placement"]=="bernoulli" and r["V"]=="256":
+            assert int(r["unit"]) == (int(r["A"])==1)
+            groups[r["family"],float(r["eta"]),float(r["theta"])].append(r)
+    assert len(groups)==24 and all(len(g)==20 for g in groups.values())
+    fig = canvas(322)
+    etas = sorted({p for f,p,t in groups})
+    thetas = sorted({t for f,p,t in groups})
+    for j,fam in enumerate(["G1","G2"]):
+        left = 40+j*219
+        title(fig, 3+j*232, 8, "ab"[j], ["G1   Arterial grids","G2   Serial corridors"][j])
+        for k,param in enumerate(["x1","d111","unit"]):
+            a = axis(fig,left,39+90*k,187,74)
+            if k < 2:
+                for i,eta in enumerate(etas):
+                    data = [[int(r[param]) for r in groups[fam,eta,t]] for t in thetas]
+                    trend(a,thetas,data,i,rf"$\eta={eta:.2f}$",fun=np.log2)
+                a.set(ylim=(-1,36), yticks=[0,10,20,30])
+                if (j,k)==(0,0):
+                    a.legend(loc="lower center",ncol=3,bbox_to_anchor=(.5,1.08))
+            else:
+                for i,(measure,label) in enumerate([("A","$A=1$"),("x1","$H_1=1$")]):
+                    count = [sum(int(r[measure])==1 for r in groups[fam,.15,t]) for t in thetas]
+                    x = np.array(thetas)+(.032 if i else -.032)
+                    a.bar(x,count,width=.055,label=label,color=TEAL if i else ICE,
+                          edgecolor=TEAL if i else BLUE,hatch="//" if not i else None,lw=.65)
+                    for t,n in zip(x,count):
+                        a.text(t,n+.6,str(n),size=7.9,color=TEAL if i else BLUE,ha="center")
+                a.set(ylim=(0,21),yticks=[0,5,10,15,20], xlabel=r"Marking probability  $\theta$")
+                if not j:
+                    a.legend(loc="upper left",ncol=2,bbox_to_anchor=(.05,.94))
+                a.text(.05,.68 if not j else .93,r"$\eta=0.15$",va="top",transform=a.transAxes)
+            a.set(xlim=(.115,.885),xticks=thetas)
+            if k<2:
+                a.tick_params(labelbottom=False)
+            if not j:
+                a.set_ylabel([r"$\log_2 H_1$",r"$\log_2 W_2$","Successes out of 20"][k],fontsize=9.4)
+            else:
+                a.tick_params(labelleft=False)
+    save(fig,"sf05_coverage")
 
 
 def timings():
-    rows=defaultdict(list)
-    for r in records(ROOT/"corridor_case_study/runs.csv"):
-        if r["placement"]=="bernoulli" and r["eta"]=="0.15" and r["theta"]=="0.4" and r["status"]=="ok":
-            rows[r["family"],r["method"],int(r["V"])].append(float(r["kernel_ms"]))
-    fig=canvas(257)
-    ax=fig.subplots(2,2,sharey="row",sharex="col")
-    fig.subplots_adjust(left=.099,right=.979,wspace=.102,hspace=.35,top=.806,bottom=.128)
+    cells = defaultdict(dict)
+    for r in records(ROAD/"runs.csv"):
+        if (r["placement"],r["eta"],r["theta"])!=("bernoulli","0.15","0.4"):
+            continue
+        if r["method"] in ("Exact1","Exact2","SP","F1_10","F2_10"):
+            assert r["status"]=="ok"
+            cells[r["family"],int(r["V"]),r["method"]][r["id"],r["graph_sha256"]] = r
+    assert len(cells)==54 and all(len(g)==20 for g in cells.values())
+    fig = canvas(350)
     for i in range(2):
-        for j,family in enumerate(["G1","G2"]):
-            a=ax[i,j]
-            title(fig,.091+.463*j,.892-.392*i,f"({chr(97+2*i+j)})  {family},   r = {i+1}")
-            vs=sorted({v for f,k,v in rows if f==family})
-            a.set(xscale="log",yscale="log")
-            for k,(solver,txt) in enumerate([(f"Exact{i+1}","Exact"),(f"F{i+1}_10",r"FPTAS  $\varepsilon=0.10$"),("SP","SP-EnvDP")]):
+        for j,family in enumerate(("G1","G2")):
+            left = 39+j*218
+            a = axis(fig,left,40+i*97,191,73)
+            title(fig,4+j*232,27+i*97,"abcd"[2*i+j],f"{family}   "+["One deletion","Two deletions"][i])
+            vs = sorted({n for f,n,k in cells if f==family})
+            for k, method in enumerate([f"Exact{i+1}",f"F{i+1}_10","SP"]):
                 if k==2 and (i,j)!=(0,1):
                     continue
-                obs=[rows[family,solver,n] for n in vs]
-                assert len(vs)==6 and all(len(g)==20 for g in obs)
-                trend(a,vs,obs,k,txt)
-            a.set_xticks(vs,vs)
-            a.xaxis.set_minor_locator(NullLocator())
-            grid(a)
+                data = [[float(r["kernel_ms"]) for r in cells[family,n,method].values()] for n in vs]
+                trend(a,np.array(vs)*[.972,1.028,1][k],data,k,ms=3.6)
+            log_ticks(a,"x",vs)
+            a.set(yscale="log", xlim=(49,2720), ylim=[(.034,70),(.1,480)][i])
+            a.yaxis.set_minor_locator(NullLocator())
+            if i:
+                a.set_xlabel(r"Vertices  $V$")
+            else:
+                a.tick_params(labelbottom=False)
             if not j:
                 a.set_ylabel("Kernel time (ms)")
-            if i:
-                a.set_xlabel("Vertices")
-    fig.legend(*ax[0,1].get_legend_handles_labels(),loc="upper center",ncol=3,fontsize=9.1)
-    save(fig,"sf04_time")
+            else:
+                a.tick_params(labelleft=False)
+    fig.legend([Line2D([],[],**key(k)) for k in range(3)],
+               ["Exact",r"FPTAS  $\epsilon=0.10$","SP"],loc="center",
+               bbox_to_anchor=(.5,.975),ncol=3,columnspacing=2)
+    common = cells["G2",2048,"Exact1"]
+    sp = cells["G2",2048,"SP"]
+    assert set(common)==set(sp)
+    for j,(metric,scale) in enumerate([("kernel_ms",(.65,3.8)), ("wall_ms",(7.5,18.3))]):
+        title(fig, 4+j*232, 248, "ef"[j],["G2   Kernel time","G2   Wall time"][j])
+        a = axis(fig, 39+j*218, 262, 191, 69)
+        d = np.array([(float(common[z][metric]),float(sp[z][metric])) for z in sorted(common)])
+        wins = int((d[:,1]<d[:,0]).sum())
+        for x,y in d:
+            a.plot([0,1],[x,y],c="#92A9BE",lw=.6,alpha=.9)
+        for i in (0,1):
+            a.plot([i]*len(d),d[:,i],marker=["o","D"][i],ms=2.8,mew=.68,
+                   mfc="white",mec=[BLUE,TEAL][i],ls="none")
+        a.plot([0,1],np.median(d,axis=0),color=INK,ms=4.3,lw=1.35,marker="o")
+        a.set(xticks=[0,1],xticklabels=["Exact","SP"],xlim=(-.13,1.13),ylim=scale,ylabel="Time (ms)")
+        note(fig,226+j*218,248,f"SP faster   {wins} / {len(d)}",8.35,TEAL,True,"right")
+    save(fig,"sf06_timings")
 
 
-if __name__=="__main__":
-    treewidth()
-    capacity()
-    benchmarks()
-    placement()
-    phase()
-    layers()
+if __name__ == "__main__":
+    compilation()
+    budget()
+    rates()
+    layouts()
+    intervals()
+    radix()
+    switches()
+    coverage()
     timings()
