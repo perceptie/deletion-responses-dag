@@ -199,7 +199,10 @@ def budget():
           ylim=(420,192000), xlim=(2.45,175))
     a.yaxis.set_minor_locator(NullLocator())
     a.text(4.65,111000, r"$s=1$", va="bottom", color=PURPLE)
-    a.text(135,5700, r"$s=128$", ha="right", va="top", color=PURPLE)
+    a.annotate(r"$s=128$", xy=(xs[-1],median(B for w,B in cells[-1])),
+               xytext=(149,1720), color=PURPLE,
+               ha="right", va="center", arrowprops=dict(arrowstyle="-", color=PURPLE,
+               shrinkB=3.8, lw=.75, connectionstyle="angle,angleA=0,angleB=90,rad=0"))
     labels = [("zero","Zero"),("square","Square"),("rotation","Rotation"),("sha256","SHA-256")]
     for i,(family, label) in enumerate(labels):
         b.plot(np.arange(4)+[0,-.047,.047,0][i], [special[family,m] for m in ms], label=label, **key(i))
@@ -261,7 +264,7 @@ def rates():
     bound(c,cap,0,False)
     bound(c,cert[8],2,True)
     for x,y,s,col,ha in [(.42180,0,"< 0.42170436",RED,"left"), (.42297,2,"≥ 0.4230640031",TEAL,"right")]:
-        c.text(x,y,s,va="center",ha=ha,c=col,fontsize=8.3,bbox=dict(fc=MIST,ec="none",pad=.25))
+        c.text(x,y,s,va="center",ha=ha,c=col,fontsize=8.3,bbox=dict(fc=MIST,ec="none",pad=1.7))
     note(fig, W/2, 137, "Bits per unit of vertex-plus-edge budget", 8.7, ha="center")
     save(fig,"fig06_rates")
 
@@ -442,8 +445,8 @@ def switches():
         first = int(bs[best>1][0])
         hline(a)
         a.axvline(first, color=SLATE, lw=.76, ls=":")
-        a.plot(bs, single/den, color=BLUE, lw=1, ls="--")
-        a.plot(bs, binom/den, color=RED, lw=1, ls="-.")
+        a.plot(bs, single/den, color=BLUE, lw=1, ls=STYLES[0][2])
+        a.plot(bs, binom/den, color=RED, lw=1, ls=STYLES[1][2])
         for ix,vals,style in [(binom<=single,single,0),(binom>=single,binom,1)]:
             a.plot(bs[ix],(vals/den)[ix],lw=0,ms=4.2,**key(style))
         equal = binom==single

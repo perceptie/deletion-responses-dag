@@ -241,66 +241,68 @@ def source(x,y,width=110,h=18,r=3.1,alpha=True,arc_height=1.98):
 
 
 def switch():
-    start(134)
-    panel("a  Monitored network and serial extension")
-    heading(3,"a","Network and continuation",173)
-    a,b,c,d,e = source(13,74,105,20,3.4,arc_height=2.7)
-    # A direct silent arm plus an observed two-edge arm.
-    v,t=(144,53),(170,74)
-    edge(e,v,True)
-    edge(v,t)
-    edge(e,t)
-    dot(v)
-    dot(t,3.4,INK)
-    text(127,54,"β",11,RED,True,True)
-    for p,name,dy in ((a,"s",12),(b,"u",12),(e,"t",12),(t,"t′",12)):
-        text(p[0],p[1]+dy,name,10.3,INK,False,True)
-    for x,y,j in [(64,23,0),(85,65,1),(92,47.2,2),(95,101,3)]:
-        dot((x,y),5.55,MIST,LIGHT,"Path index")
-        text(x,y,j,7.75,SLATE,True)
-    for startx,endx,name in ((11,115,"T"),(122,172,"S")):
-        line((startx,112),(endx,112),LIGHT,.8)
-        text((startx+endx)/2,123,name,10.6,INK,False,True)
-    panel("b  Feasibility by record, path and arm")
-    heading(188,"b","Compatible paths",122)
-    for j in range(4):
-        y=53+j*16
-        dot((196,y),5.55,MIST,LIGHT,"Path index")
-        text(196,y,j,7.75,SLATE,True)
-    for x,name,col,fill,m in [(224,"ε",BLUE,ICE,[(0,1),(1,None),(1,None),(1,None)]),
-                              (277,"α",RED,PEACH,[(None,None),(0,1),(0,1),(0,1)])]:
-        text(x,23,name,12.6,col,True,True)
-        for u,cap in ((x-10,"–"),(x+10,"β")):
-            text(u,37,cap,10.2,SLATE,False,True)
-        for j,row in enumerate(m):
-            for k,z in enumerate(row):
-                xx,yy=x-10+20*k,53+j*16
-                cell(xx,yy,18.9,14.8,fill if z is not None else "F6F7FA",None,"Compatibility")
-                text(xx,yy,"×" if z is None else z,9.4,SLATE if z is None else col,z is not None)
-        line((x-19,113),(x+19,113),LIGHT,.7)
-        text(x,123,sum(v is not None for row in m for v in row),11,col,True)
-    panel("c  Scores and upper envelope")
-    heading(313,"c","Response",150)
-    px=lambda x:333+(x-1)*77
-    py=lambda y:107-21*(y-3)
-    for y in (3,4,5,6):
-        line((332,py(y)),(433,py(y)),"D5E0E9",.5)
-        text(322,py(y),y,8.5,SLATE)
-    line((333,25),(333,112),SLATE,.75)
-    line((333,112),(437,112),SLATE,.75)
-    for x in (1,1.5,2):
-        text(px(x),123,str(x),8.6,SLATE)
-        line((px(x),112),(px(x),115),SLATE,.75)
-    for x,y in [(1.5,4.5),(2,6)]:
-        line((px(x),py(y)),(px(x),112),LIGHT,.7,dash=True)
-    for fn,col,x0,x1,tag in [(lambda x:x+3,BLUE,1,1.5,"x + 3"),(lambda x:3*x,RED,1.5,2.26,"3x")]:
-        line((px(1),py(fn(1))),(px(2.26),py(fn(2.26))),col,.94,dash=True)
-        line((px(x0),py(fn(x0))),(px(x1),py(fn(x1))),col,2.05)
+    start(143)
+    panel("Panel headings")
+    heading(3,"a","Two layouts",168)
+    heading(183,"b","Full traces",96)
+    heading(291,"c","Responses",165)
+    words = [(("αβ","α","α"),("β","ε","ε")),(("α","α","α"),("γ","γ","γ"))]
+    for i,(tag,col) in enumerate((("P",BLUE),("Q",PURPLE))):
+        panel("Layout "+tag+" with the common downstream fork")
+        y=48+i*62
+        text(8,y,tag,12.5,col,True,True)
+        # Source, two junctions and sink. All branches have two edges.
+        xs=(21,70,119,161)
+        cell(141.5,y,38,51,MIST,name="Shared extension")
+        text(149,y-19,"S",10,SLATE,True,True)
+        for j,dy in enumerate(((-15,15),(-17,0,17),(-12,12))):
+            u,v=(xs[j],y),(xs[j+1],y)
+            for k,d in enumerate(dy):
+                m=((u[0]+v[0])/2,y+d)
+                label=({(0,0):"α",(1,0):"β",(2,0):"δ"} if i==0 else
+                       {(0,0):"α",(0,1):"γ",(2,0):"δ"}).get((j,k))
+                edge(u,m,label is not None,r=2.7,t=.49)
+                edge(m,v,r=2.7)
+                dot(m,2.65)
+                if label:
+                    text(u[0]+(9 if j==2 else 7),y+(-18 if d<0 else 18),label,10.8,RED,True,True)
+        for x in xs:
+            dot((x,y),3.05,INK)
+        text(119,y+13,"t",10.3,INK,False,True)
+        text(161,y+13,"t′",10.3,INK,False,True,w=12)
+        panel("Full traces for "+tag)
+        for j,trace_row in enumerate(words[i]):
+            for k,w in enumerate(trace_row):
+                x1,y1=198+k*30,y+(j-.5)*19
+                bg = (ICE if w=="ε" else PEACH if w=="αβ" else MIST)
+                cell(x1,y1,28.8,17.8,bg,name="Full trace")
+                text(x1,y1,w,11 if w!="ε" else 11.8,BLUE if w=="ε" else
+                     RED if w=="αβ" else INK,True,True)
+    panel("Ambiguity under serial continuation")
+    px=lambda x:310+43*(x-1)
+    py=lambda y:116-12.3*(y-5)
+    for y in (5,6,7,9,12):
+        line((310,py(y)),(439,py(y)),"D7E1E9",.5)
+        text(300,py(y),y,8.45,SLATE)
+    line((310,24),(310,121),SLATE,.72)
+    line((310,121),(443,121),SLATE,.72)
+    for x in (1,1.5,2,3,4):
+        text(px(x),132,x,8.6,SLATE)
+        line((px(x),121),(px(x),124),SLATE,.65)
+    for x,y in ((1.5,6),(2,7),(3,9)):
+        line((px(x),py(y)),(px(x),121),SLATE if x==2 else LIGHT,.7,dash=True)
+    for i,(tag,col) in enumerate((("P",BLUE),("Q",PURPLE))):
+        fn=(lambda x: max(6,3*x)) if i else (lambda x: 2*x+3)
+        for u,v in ([(1,2),(2,4)] if i else [(1,4)]):
+            line((px(u),py(fn(u))),(px(v),py(fn(v))),col,1.67,dash=bool(i),name=tag+" response")
         for x in (1,2):
-            dot((px(x),py(fn(x))),2.55,col if x0<=x<=x1 else WHITE,col)
-        text(447,py(fn(2.26)),tag,10.8,col,True,True,w=36)
-    dot((px(1.5),py(4.5)),2.4,INK)
-    text(443,117,"x",11,INK,False,True)
+            a,b = px(x),py(fn(x))
+            if i:
+                shape(MSO_SHAPE.RECTANGLE,a-2.45,b-2.45,4.9,4.9,WHITE,col,1.1,"Q score")
+            else:
+                dot((a,b),2.50,col,col,"P score")
+        text(451,py(fn(4)),tag,10.9,col,True,True)
+    text(451,126,"x",11,INK,False,True)
     save("fig01_switch")
 
 

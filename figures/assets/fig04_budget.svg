@@ -403,9 +403,14 @@ L 222 123
      </text>
     </g>
    </g>
+   <g id="patch_5">
+    <path d="M 210.874699 95.314076
+L 210.874699 85.047989
+" style="fill: none; stroke: #724397; stroke-width: 0.75; stroke-linecap: round"/>
+   </g>
    <g id="text_13">
     <!-- $s=128$ -->
-    <g style="fill: #724397" transform="translate(186.223699 92.424621)">
+    <g style="fill: #724397" transform="translate(190.453769 105.352844)">
      <text>
       <tspan x="0" y="-0.390625" style="font-style: italic; font-size: 8.3px; font-family: 'STIXGeneral'; fill: #724397">s</tspan>
       <tspan x="4.887524" y="-0.390625" style="font-style: italic; font-size: 8.3px; font-family: 'STIXGeneral'; fill: #724397">=</tspan>
@@ -500,7 +505,7 @@ L 184.942 25.122339
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_5">
+   <g id="patch_6">
     <path d="M 278 123
 L 460 123
 L 460 37
@@ -729,12 +734,12 @@ L 449.213904 53.845644
      <use xlink:href="#mcc30fd1dfa" x="449.213904" y="53.845644" style="fill: #ffffff; stroke: #724397; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="patch_6">
+   <g id="patch_7">
     <path d="M 278 123
 L 278 37
 " style="fill: none; stroke: #475f76; stroke-width: 0.65; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_7">
+   <g id="patch_8">
     <path d="M 278 123
 L 460 123
 " style="fill: none; stroke: #475f76; stroke-width: 0.65; stroke-linejoin: miter; stroke-linecap: square"/>

@@ -57,6 +57,13 @@ def interval(p, u):
     return candidates[0], candidates[-1]
 
 
+def profile_bound(p, q):
+    """Sharp serial upper bound when only the two lists of H_j are given."""
+    assert len(p) == len(q) and min(p+q) > 0
+    assert sorted(p) == list(p) and sorted(q) == list(q)
+    return sum(Fraction(x-y,z) for x,y,z in zip(p,(0,)+p[:-1],q))
+
+
 def relation(lo, hi):
     if lo == hi == 1:
         return "equal"
@@ -132,11 +139,19 @@ def analyse():
         pe, p, ep = load_hulls(by_key[key]["path-priority"], hashes)
         ue, u, eu = load_hulls(by_key[key]["uniform-budget"], hashes)
         assert pe == ue
+        identical = (by_key[key]["path-priority"]["graph_sha256"] ==
+                     by_key[key]["uniform-budget"]["graph_sha256"])
         for policy, h in (("priority", p), ("uniform", u)):
             for name, v in (("A", (1,0,0)), ("one", (0,1,0)), ("two", (0,0,1)), ("weighted", (1,1,1))):
                 assert support(h[1], v) == int(row[name+"_"+policy])
         for r in (1, 2):
             (lo, v), (hi, w) = interval(p[r-1], u[r-1])
+            # No information about a shared maximizing word is used in these bounds.
+            profiles = [tuple(max(col) for col in zip(*h[r-1])) for h in (p,u)]
+            left, right = profiles
+            profile_lo = 1 / profile_bound(right, left)
+            profile_hi = profile_bound(left, right)
+            assert profile_lo <= lo <= hi <= profile_hi
             a, b = ep[:r+1], eu[:r+1]
             low = 1 / context_upper(1/lo, p[r-1], b, a)
             high = context_upper(hi, u[r-1], a, b)
@@ -145,9 +160,12 @@ def analyse():
                 lower, upper = lo, hi
             else:
                 assert lo <= lower <= upper <= hi
+            if identical:
+                assert lo == hi == low == high == 1
             yield dict(family=key[0], V=key[1], eta=key[2], rep=key[3], r=r,
                        lower=lo, upper=hi, lower_ray=" ".join(map(str, v)),
                        upper_ray=" ".join(map(str, w)), relation=relation(lo, hi),
+                       profile_lower=profile_lo, profile_upper=profile_hi, identical_layout=int(identical),
                        empty_priority=" ".join(map(str, a)), empty_uniform=" ".join(map(str, b)),
                        context_min=low, context_max=high)
 
@@ -165,5 +183,39 @@ if __name__ == "__main__":
         for radius in (1, 2):
             print(family, radius, dict(Counter(x["relation"] for x in rows
                   if x["family"] == family and x["r"] == radius)))
+    for radius in (1, 2):
+        sample = [x for x in rows if x["r"] == radius]
+        ties = [x for x in sample if x["family"]=="G2" and x["relation"]=="equal"]
+        print("G2 serial ties:", len(ties), "of which identical layouts:",
+              sum(x["identical_layout"] for x in ties))
+        for label, key, test in (("priority better", "upper", lambda v: v < 1),
+                                 ("uniform better", "lower", lambda v: v > 1)):
+            print("radius", radius, label, "strict profile certificates:",
+                  sum(test(x["profile_"+key]) for x in sample), "of",
+                  sum(test(x[key]) for x in sample))
+    # Compare the interval with the three coordinate queries at radius two.
+    with (data.HERE / "pairs.csv").open() as src:
+        matched = list(csv.DictReader(src))
+    two = [x for x in rows if x["r"] == 2]
+    n = Counter()
+    assert len(two) == len(matched)
+    for row, x in zip(matched, two):
+        assert all(str(x[k]) == row[k] for k in ("family", "V", "eta", "rep"))
+        a, b, c, w = (Fraction(int(row[k+"_priority"]), int(row[k+"_uniform"]))
+                      for k in ("A", "one", "two", "weighted"))
+        axis_lo, axis_hi = min(a,b,c), max(a,b,c)
+        lo, hi = x["lower"], x["upper"]
+        assert lo <= axis_lo <= axis_hi <= hi and lo <= w <= hi
+        reversal = lo < 1 < hi
+        n["interval reversals"] += reversal
+        n["A vs H2"] += (a-1)*(c-1) < 0
+        n["H2 vs W2"] += (c-1)*(w-1) < 0
+        missed = int(lo < axis_lo) + int(axis_hi < hi)
+        n["missing at least one endpoint"] += missed > 0
+        n["missing both endpoints"] += missed == 2
+        n["reversals with a missed endpoint"] += reversal and missed > 0
+        if a == b == c and lo != hi:
+            n["equal coordinate ratios, nonconstant interval"] += 1
+    print("Radius two:", dict(n))
     print("Strict reversals with bypasses, by radius:", dict(Counter(x["r"] for x in rows
           if x["context_min"] < 1 < x["context_max"])))

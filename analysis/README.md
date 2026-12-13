@@ -1,13 +1,15 @@
-# Sensor placement on synthetic networks
+# Path ambiguity and sensor placement
 
 Run these commands from the repository root using Python 3.9 or later with assertions enabled.
 
 ```sh
 python3 -B analysis/placement.py
 python3 -B analysis/continuations.py
+python3 -B analysis/check_constructions.py
+python3 -B analysis/check_structures.py
 ```
 
-They recompute three tables in memory and check the saved CSVs. Both use the standard library and the [instance generator](../corridor_case_study/models.py). With `--write`, the first replaces only `pairs.csv` and `corridors.csv`, the second only `continuations.csv`. These are post hoc calculations on archived synthetic instances, performed without retiming the solvers.
+The first two commands recompute three tables in memory and check the saved CSVs. They use the standard library and the [instance generator](../corridor_case_study/models.py). With `--write`, the first replaces only `pairs.csv` and `corridors.csv`, the second only `continuations.csv`. These are post hoc calculations on archived synthetic instances, performed without retiming the solvers.
 
 ## How to read the comparisons
 
@@ -32,6 +34,10 @@ Let P denote path priority and Q the uniform sample. For a common serial extensi
 
 `relation` classifies this **serial** interval. The values `lower` and `higher` indicate strict dominance in every extension. Values ending in `_or_equal` include a tie at one endpoint. The singleton [1, 1] is `equal`. A `reversal` requires both strict directions. This happens in 34 grid pairs at radius one and 67 at radius two. Neither radius gives a reversal on the sampled corridors.
 
+The coordinate maxima at successive allowances are the profile of each layout. With p and q denoting the two profiles, the sharp upper bound from these data alone is R(p,q) = Σⱼ (pⱼ − pⱼ₋₁)/qⱼ, with the term preceding p₀ set to zero. The columns `profile_lower` and `profile_upper` give 1/R(q,p) and R(p,q). Strict bounds below or above one certify 545/565 strictly one-sided intervals at radius one and 493/532 at radius two. The column `identical_layout` compares the two marked graphs. At radius two, 87 of the 105 corridor ties for every extension have identical sensors.
+
+At radius two, the zero- and two-loss queries already reveal all 67 strict reversals in these 720 comparisons. Testing the two-loss and weighted queries reveals 19. Even all three separate allowances miss at least one endpoint in 121 comparisons. For G1 with 64 vertices, shortcut probability zero and replicate 9, every coordinate ratio is 1/3 but the serial range has endpoints 12/37 and 5/12. The directions (2, 0, 3) and (3, 1, 0) attain these values.
+
 The last four columns address a larger class of substitutions. `empty_priority` and `empty_uniform` store the cumulative counts for the empty record. `context_min` and `context_max` also allow bypasses of the network. For example, in G1 at 64 vertices, shortcut probability 0.30 and replicate 9, the radius-two serial minimum is 59/128. With 30 silent bypass paths, the worst counts become 30 and 69, giving the context minimum 10/23. Supplement A derives the calculation.
 
 ## Reconstructing the layouts
@@ -39,6 +45,12 @@ The last four columns address a larger class of substitutions. `empty_priority` 
 For each of the 360 corridor trials, [corridors.csv](corridors.csv) gives the budget, the threshold from Theorem 20, the two measured one-deletion maxima and a SHA-256 digest when a correcting layout exists. In each bundle the algorithm sets aside a shortest arm, breaking ties by edge order. It marks two edges on every other arm and spends any surplus in edge order. Serial convolution verifies that one loss leaves exactly one compatible route in each of the 264 feasible cases. Neither measured layout achieved this in any of the 360 trials. Deduplicating the sorted lists of directed edges leaves 351 numbered topologies and 255 feasible ones.
 
 The digest covers the marked graph in generator order. Encode the vertex and edge counts on the first line, then one row per edge with tail, head and a 0/1 sensor flag. Fields use single spaces and each line ends in LF. An infeasible budget has digest `NA`. The results describe synthetic instances and contain no field measurements.
+
+## Checks of the constructions
+
+[check_constructions.py](check_constructions.py) enumerates deletion patterns for the six-path layouts of Fig. 1 at radii 1 to 5 and for the five-vertex example of Supplement A. It checks the upper bound by building paired layouts for 370 profile pairs, including constant profiles. The examples are separate from the 720 experimental pairs.
+
+[check_structures.py](check_structures.py) enumerates paths and single deletions directly on the 19,910 small ordered graphs of Table S1. Among 2,453 one-gap cases, 339 attain equality and four of these have silent edges on the flanking chains. The script also runs the 1,000 encoding round trips against the bound of Lemma 1 and recomputes the two-column path recurrence for two-terminal series–parallel networks through budget 100. The scripts run offline and change no archived data.
 
 ## Timing boundaries
 

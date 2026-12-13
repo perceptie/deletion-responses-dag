@@ -4,7 +4,7 @@ Each figure has a vector PDF for typesetting and an editable source in [assets](
 
 | PDF | Editable file | Subject |
 | --- | --- | --- |
-| [Fig. 1](assets/fig01_switch.pdf) | [PPTX](assets/fig01_switch.pptx) | Changing the maximizing record by adding a fork |
+| [Fig. 1](assets/fig01_switch.pdf) | [PPTX](assets/fig01_switch.pptx) | A common fork reverses the ranking of two layouts on six paths |
 | [Fig. 2](assets/fig02_bypass.pdf) | [PPTX](assets/fig02_bypass.pptx) | A bypass distinguishes equal serial responses |
 | [Fig. 3](assets/fig03_compilation.pdf) | [SVG](assets/fig03_compilation.svg) | Computation on supplied decompositions and the cost of exact comparison |
 | [Fig. 4](assets/fig04_budget.pdf) | [SVG](assets/fig04_budget.svg) | Budget and certified width of shared constructions |
