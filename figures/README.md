@@ -16,7 +16,7 @@ Each figure has a vector PDF for typesetting and an editable source in [assets](
 | [SF1](assets/sf01_gap.pdf) | [PPTX](assets/sf01_gap.pptx) | Counting inside a gap between retained labels |
 | [SF2](assets/sf02_sharing.pdf) | [PPTX](assets/sf02_sharing.pptx) | Guards, pooling and a shared path count |
 | [SF3](assets/sf03_radix.pdf) | [SVG](assets/sf03_radix.svg) | Ratio of radix to grouping budgets |
-| [SF4](assets/sf04_switches.pdf) | [SVG](assets/sf04_switches.svg) | Contrasting two constructions at two and three deletions |
+| [SF4](assets/sf04_switches.pdf) | [SVG](assets/sf04_switches.svg) | Two extremal constructions at two, three and four deletions |
 | [SF5](assets/sf05_coverage.pdf) | [SVG](assets/sf05_coverage.svg) | Coverage, full traces and one-loss identifiability |
 | [SF6](assets/sf06_timings.pdf) | [SVG](assets/sf06_timings.svg) | Scaling of kernel times and a paired wall-time comparison |
 

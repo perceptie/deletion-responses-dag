@@ -84,13 +84,21 @@ def realizes(p,q):
             chain = tuple((i,-1,t) for t in range(side*m))
             for arm,k in enumerate(flags[side]):
                 words.append(chain+tuple((i,arm,t) for t in range(k)))
-    xp,xq = (tuple(counts(w,r).values()) for w in (P,Qwords))
+    hist_p, hist_q = (counts(w,r) for w in (P,Qwords))
+    assert hist_p[()] == p and () not in hist_q
+    xp,xq = tuple(hist_p.values()), tuple(hist_q.values())
     assert tuple(map(max,zip(*xp))) == p and tuple(map(max,zip(*xq))) == q
     tails = [Q(1,z) for z in q]+[Q(0)]
     d = [a-b for a,b in zip(tails,tails[1:])]
     h = lambda points: max(sum(x*y for x,y in zip(v,d)) for v in points)
     assert min(d)>=0 and h(xq)==1
-    assert h(xp)==sum(Q(p[i]-(p[i-1] if i else 0),q[i]) for i in range(m))
+    sharp = sum(Q(p[i]-(p[i-1] if i else 0),q[i]) for i in range(m))
+    assert h(xp) == sharp
+    # At these rational weights one unit of bypass flow ties Q's best
+    # ordinary record and augments P's co-maximizing empty record.
+    through = [max(h(rows), 1 + h((hist.get((), (0,)*m),)))
+               for hist, rows in [(hist_p, xp), (hist_q, xq)]]
+    assert through[0] / through[1] == 1 + sharp
 
 
 if __name__=="__main__":

@@ -156,6 +156,10 @@ def analyse():
             low = 1 / context_upper(1/lo, p[r-1], b, a)
             high = context_upper(hi, u[r-1], a, b)
             assert low <= min(lo, 1) and high >= max(hi, 1)
+            # Supplement A: sharp outer bounds conditional on the serial
+            # endpoints. The two empty-record profiles cannot attain both.
+            assert lo/(1+lo) <= low and high <= 1+hi
+            assert low > lo/(1+lo) or high < 1+hi
             if r == 1:
                 lower, upper = lo, hi
             else:
@@ -219,3 +223,9 @@ if __name__ == "__main__":
     print("Radius two:", dict(n))
     print("Strict reversals with bypasses, by radius:", dict(Counter(x["r"] for x in rows
           if x["context_min"] < 1 < x["context_max"])))
+    outside = [x for x in rows if x["context_min"] < min(1, x["lower"])
+               or x["context_max"] > max(1, x["upper"])]
+    print("Context ranges extending beyond the serial interval and one:", len(outside))
+    for x in outside:
+        print(*(x[k] for k in ("family", "V", "eta", "rep", "r", "lower", "upper",
+                              "context_min", "context_max")))

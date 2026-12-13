@@ -193,7 +193,7 @@ def budget():
     for i, m in enumerate(ms):
         cells = [draws[idx] for idx in sorted(draws) if idx[0]==m]
         xs = [median(w for w,B in group) for group in cells]
-        trend(a, xs, [[B for w,B in group] for group in cells], i, rf"$m={m}$")
+        trend(a, xs, [[B for w,B in group] for group in cells], i, rf"$m={m}$", band=False)
     log_ticks(a, "x", [4,8,16,32,64,128])
     a.set(yscale="log", xlabel="Treewidth upper bound", ylabel=r"Budget  $V+E$",
           ylim=(420,192000), xlim=(2.45,175))
@@ -269,21 +269,25 @@ def rates():
     save(fig,"fig06_rates")
 
 
-def swarm(xs, scale, depth=13):
-    """Place centred dots without shifting any measured x coordinate."""
-    placed = []
-    for x in xs:
-        xp = x*scale
-        spans = np.array([(xp-x0)**2+(np.arange(-depth,depth+1)*.5-y0)**2
-                          for x0,y0 in placed])
-        offsets = np.arange(-depth,depth+1)*.5
-        if not placed:
-            y = 0
-        else:
-            quality = np.minimum(spans.min(axis=0), 2.42**2)-np.abs(offsets)*.015
-            y = offsets[np.argmax(quality)]
-        placed.append((xp,y))
-    return np.array([y for _,y in placed])
+def swarm(xs, scale, pitch=1.90):
+    """Greedy circle packing at the measured abscissae, in print points."""
+    def pack(order):
+        placed = []
+        for value in order:
+            x = value * scale
+            options = [0]
+            for u, v in placed:
+                if abs(x-u) < pitch:
+                    gap = math.sqrt(pitch**2-(x-u)**2)
+                    options.extend([v-gap, v+gap])
+            y = min((t for t in options
+                     if all((x-u)**2+(t-v)**2 >= pitch**2-1e-9 for u,v in placed)),
+                    key=lambda t: (abs(t),t))
+            placed.append((x,y))
+        return np.array([y for x,y in placed])
+    ys = min((pack(xs),pack(xs[::-1])[::-1]), key=np.ptp)
+    assert np.ptp(ys) <= 14.6
+    return ys-(ys.min()+ys.max())/2
 
 
 def layouts():
@@ -300,11 +304,11 @@ def layouts():
     assert len(values)==12 and all(len(v)==20 for v in values.values())
     fig = canvas(186)
     title(fig, 3, 8, "a", "G1   Arterial grids")
-    title(fig, 225, 8, "b", "G2   Serial corridors")
+    title(fig, 197, 8, "b", "G2   Serial corridors")
     note(fig, 441, 8, "Feasible", 8.7, bold=True, ha="center")
     for j, (fam, lim, ticks) in enumerate([("G1",(-4,23),[-4,0,4,8,12,16,20]),
                                              ("G2",(-5,90),[0,20,40,60,80])]):
-        a = axis(fig, 35+222*j, 22, 176 if not j else 154, 132, None)
+        a = axis(fig, 35+194*j, 22, 148 if not j else 182, 132, None)
         color = BLUE if not j else TEAL
         vs = sorted(n for f,n in values if f==fam)
         a.set(xlim=lim, ylim=(5.5,-.5), yticks=range(6), yticklabels=[f"{n:,}" for n in vs],
@@ -317,11 +321,11 @@ def layouts():
             if i%2==0:
                 a.axhspan(i-.49,i+.49,fc=MIST,ec="none",zorder=-1)
             dx = a.bbox.width*72/fig.dpi/np.ptp(lim)
-            dy = swarm(xs,dx,14)
-            a.scatter(xs,i-.12+dy/22,edgecolors=color,c="none",s=4.3,lw=.55,zorder=2)
+            dy = swarm(xs,dx)
+            a.scatter(xs,i-.119+dy/22,edgecolors="white",c=color,s=2.92,lw=.12,zorder=2)
             l,m,u = np.quantile(xs,[.25,.5,.75])
-            a.plot([l,u],[i+.32]*2,lw=2,color=color,solid_capstyle="round")
-            a.plot(m,i+.32,marker="D",ms=4.4,c=INK,mec="white",mew=.55)
+            a.plot([l,u],[i+.357]*2,lw=1.9,color=color,solid_capstyle="butt")
+            a.plot(m,i+.357,marker="|",ms=4.3,c=INK,mew=.80)
             if j:
                 assert len(correct[n])==20
                 note(fig,441,33+i*22,f"{sum(correct[n].values())} / 20",8.6,TEAL,True,"center")
@@ -435,14 +439,15 @@ def switches():
         return (q+1)**(r-t)*(q+2)**t
     fig = canvas(164)
     bs = np.arange(17)
-    for j,r in enumerate([2,3]):
-        title(fig, 3+232*j, 8, "ab"[j], ["Two deletions","Three deletions"][j])
-        a = axis(fig, 35+219*j, 41, 202, 93)
+    for j,r in enumerate([2,3,4]):
+        title(fig, 3+156*j, 8, "abc"[j], ["Two deletions","Three deletions","Four deletions"][j])
+        a = axis(fig, 35+146*j, 41, 134, 93)
         den = np.array([prod(int(b),r) for b in bs])
         binom = np.array([math.comb(int(b),r) for b in bs])
         single = np.array([prod(int(b)-1,r) for b in bs])
         best = np.maximum(single,binom)/den
         first = int(bs[best>1][0])
+        assert first == r+5 and (r != 4 or (single[7] == 36 and binom[7] == 35))
         hline(a)
         a.axvline(first, color=SLATE, lw=.76, ls=":")
         a.plot(bs, single/den, color=BLUE, lw=1, ls=STYLES[0][2])
@@ -452,11 +457,11 @@ def switches():
         equal = binom==single
         a.plot(bs[equal],best[equal],"o",ms=1.75,mew=0,c=BLUE)
         a.plot(first,best[first],marker="o",c="none",mec=INK,mew=.83,ms=8)
-        a.annotate(f"{binom[first]} / {den[first]}", (first,best[first]),(first-3.4,1.90),
+        a.annotate(f"{binom[first]} / {den[first]}", (first,best[first]),(first-3.1,2.31),
                    arrowprops=dict(arrowstyle="-",color=INK,lw=.78,shrinkB=5),ha="center",fontsize=8.6)
-        a.text(.96,.08,[r"$R\ \to\ 2$",r"$R\ \to\ 9/2$"][j],ha="right",
+        a.text(.96,.08,[r"$R\ \to\ 2$",r"$R\ \to\ 9/2$",r"$R\ \to\ 32/3$"][j],ha="right",
                transform=a.transAxes,color=INK,fontsize=10)
-        a.set(xticks=range(0,17,2), yticks=[0,1,2], ylim=(-.13,2.92),xlim=(-.46,16.46),
+        a.set(xticks=range(0,17,4), yticks=[0,1,2,3], ylim=(-.15,3.21),xlim=(-.55,16.55),
               xlabel=r"Cycle rank  $b$")
         if not j:
             a.set_ylabel(r"Ratio to $P_r(b)$")

@@ -7,6 +7,8 @@ python3 -B analysis/placement.py
 python3 -B analysis/continuations.py
 python3 -B analysis/check_constructions.py
 python3 -B analysis/check_structures.py
+python3 -B analysis/check_four.py
+python3 -B analysis/check_ranges.py
 ```
 
 The first two commands recompute three tables in memory and check the saved CSVs. They use the standard library and the [instance generator](../corridor_case_study/models.py). With `--write`, the first replaces only `pairs.csv` and `corridors.csv`, the second only `continuations.csv`. These are post hoc calculations on archived synthetic instances, performed without retiming the solvers.
@@ -36,9 +38,9 @@ Let P denote path priority and Q the uniform sample. For a common serial extensi
 
 The coordinate maxima at successive allowances are the profile of each layout. With p and q denoting the two profiles, the sharp upper bound from these data alone is R(p,q) = Σⱼ (pⱼ − pⱼ₋₁)/qⱼ, with the term preceding p₀ set to zero. The columns `profile_lower` and `profile_upper` give 1/R(q,p) and R(p,q). Strict bounds below or above one certify 545/565 strictly one-sided intervals at radius one and 493/532 at radius two. The column `identical_layout` compares the two marked graphs. At radius two, 87 of the 105 corridor ties for every extension have identical sensors.
 
-At radius two, the zero- and two-loss queries already reveal all 67 strict reversals in these 720 comparisons. Testing the two-loss and weighted queries reveals 19. Even all three separate allowances miss at least one endpoint in 121 comparisons. For G1 with 64 vertices, shortcut probability zero and replicate 9, every coordinate ratio is 1/3 but the serial range has endpoints 12/37 and 5/12. The directions (2, 0, 3) and (3, 1, 0) attain these values.
+At radius two, the zero- and two-loss queries already reveal all 67 strict reversals in these 720 comparisons. Testing the two-loss and weighted queries reveals 19. The three separate allowances miss at least one endpoint in 121 comparisons, including 11 of the 67 reversals. For G1 with 64 vertices, shortcut probability zero and replicate ID 9 (the tenth trial), every coordinate ratio is 1/3 but the serial range has endpoints 12/37 and 5/12. The directions (2, 0, 3) and (3, 1, 0) attain these values.
 
-The last four columns address a larger class of substitutions. `empty_priority` and `empty_uniform` store the cumulative counts for the empty record. `context_min` and `context_max` also allow bypasses of the network. For example, in G1 at 64 vertices, shortcut probability 0.30 and replicate 9, the radius-two serial minimum is 59/128. With 30 silent bypass paths, the worst counts become 30 and 69, giving the context minimum 10/23. Supplement A derives the calculation.
+The last four columns address a larger class of substitutions. `empty_priority` and `empty_uniform` store the cumulative counts for the empty record. `context_min` and `context_max` also allow bypasses of the network. For example, in G1 at 64 vertices, shortcut probability 0.30 and replicate ID 9 (the tenth trial), the radius-two serial minimum is 59/128. With 30 silent bypass paths, the worst counts become 30 and 69, giving the context minimum 10/23. Supplement A derives the calculation. When only the profiles p and q are known, the corresponding sharp outer bounds with bypasses are 1/(1 + R(q,p)) and 1 + R(p,q).
 
 ## Reconstructing the layouts
 
@@ -52,6 +54,10 @@ The digest covers the marked graph in generator order. Encode the vertex and edg
 
 [check_structures.py](check_structures.py) enumerates paths and single deletions directly on the 19,910 small ordered graphs of Table S1. Among 2,453 one-gap cases, 339 attain equality and four of these have silent edges on the flanking chains. The script also runs the 1,000 encoding round trips against the bound of Lemma 1 and recomputes the two-column path recurrence for two-terminal series–parallel networks through budget 100. The scripts run offline and change no archived data.
 
+[check_ranges.py](check_ranges.py) enumerates the records of the five-path example that ties in series. It also constructs 80 prescribed pairs of serial and context ranges at each of radii one and two. It verifies all four endpoints from the two ordinary and two augmented support functions by exact rational arithmetic.
+
+[check_four.py](check_four.py) verifies the remaining four-deletion case in Theorem 14. A hypothetical family of 37 insertion sets would give a connected multigraph whose incidence columns extend to an eleven-edge circulation. With 8 to 11 edges, respectively, the filtered enumerations contain 20, 966, 21,003 and 60,459 candidates. Their maximum counts of balanced four-subsets are 36, 30, 36 and 24. Four bundles and a silent bypass attain 36.
+
 ## Timing boundaries
 
-The script also reads the 20 corridor trials with 2,048 vertices, shortcut probability 0.15 and Bernoulli coverage 0.40 from [runs.csv](../corridor_case_study/runs.csv). It reports kernel and wall times in milliseconds for Exact1 and the solver with a supplied decomposition. The latter wins all 20 kernel comparisons and none of the process-time comparisons. The two methods use different input channels. These figures summarize recorded runs and do not isolate the cost of any individual overhead.
+[placement.py](placement.py) also reads the 20 corridor trials with 2,048 vertices, shortcut probability 0.15 and Bernoulli coverage 0.40 from [runs.csv](../corridor_case_study/runs.csv). It reports kernel and wall times in milliseconds for Exact1 and the solver with a supplied decomposition. The latter wins all 20 kernel comparisons and none of the process-time comparisons. The two methods use different input channels. These figures summarize recorded runs and do not isolate the cost of any individual overhead.
