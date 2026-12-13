@@ -100,10 +100,13 @@ def reductions():
             q = lines(pairs, pick, 8*m*m)
             assert value(p, 1, 0) < value(q, 1, 0)
             assert value(p, 1, 1) < value(q, 1, 1)
-            assert (value(p, 2, 1) > value(q, 2, 1)) == bool(max(feasible) & 1)
+            yes = bool(max(feasible) & 1)
+            assert (value(p, 2, 1) > value(q, 2, 1)) == yes
+            if yes:
+                assert value(p, 2, 1)*8*m*m == value(q, 2, 1)*(8*m*m+1)
             fixed += 1
         all_items = items + [target] + [1 << i for i in range(k)]
-        m, b, pairs = stages(all_items, 0)
+        m, b, pairs = stages(all_items, end)
         p = lines(pairs, [(0,)]*len(items) + [(1,)] + [(0, 1)]*k, 8*m*m)
         q = lines(pairs, pick + [(0,)]*(k+1), 8*m*m+1)
         assert value(p, 1, 0) < value(q, 1, 0)
@@ -112,6 +115,10 @@ def reductions():
         any_suffix += 1
         for u in range(1 << k):
             num = 2 * (m + target + u - sum(all_items))
+            marked = num - b
+            assert 0 < marked <= b
+            for side in (p, q):
+                assert value(side, num, b) >= marked * value(side, 1, 1)
             assert (value(p, num, b) > value(q, num, b)) == (u not in feasible)
             cases += 1
     print("fixed fork:", fixed, "arbitrary suffix:", any_suffix, "target queries:", cases)

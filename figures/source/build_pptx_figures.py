@@ -324,7 +324,7 @@ def bypass():
             if i:
                 edge(s,a,True,2.55)
                 dot(s,2.6,INK)
-                text(x-13,y-10,"g",10.5,RED,True,True)
+                text(x-13,y-11,"g",10.5,RED,True,True)
             if x==186:
                 top=(b[0]-19,y+28)
                 edge(s,top,r=2.55,col=TEAL,wt=1.35)
