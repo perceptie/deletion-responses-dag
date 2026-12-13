@@ -2,7 +2,7 @@
 
 [Zixi Wang](https://orcid.org/0009-0005-0050-1598) and [Weimin Wu](https://orcid.org/0000-0002-1958-1920), Zhejiang University
 
-[Supplementary material on the main branch](https://github.com/perceptie/deletion-responses-dag/blob/main/supplementary/Supplementary_Material.pdf) · [Figures and sources](figures/) · [Paired comparisons](analysis/) · [Archived measurements](https://github.com/perceptie/deletion-responses-dag/releases/tag/v1.0.0)
+[Supplementary material](supplementary/Supplementary_Material.pdf) · [Figures and sources](figures/) · [Paired comparisons](analysis/) · [Archived measurements](https://github.com/perceptie/deletion-responses-dag/releases/tag/v1.0.0)
 
 Two sensors can distinguish six routes better in one layout than in another, both with and without a missed detection. Append the same fork to both layouts, allow one loss over the whole route, and the ranking reverses. The [first diagram](figures/assets/fig01_switch.pdf) shows the six traces. The [construction check](analysis/check_constructions.py) enumerates the records.
 
@@ -24,7 +24,7 @@ python3 -B analysis/check_decisions.py
 python3 -B analysis/check_capacity.py --retrace
 ```
 
-The first command checks the stored results available in Git, the source list, Python syntax and selected mathematical certificates. It omits the replay that needs the large compressed hull file. The remaining commands recompute the three tables in [analysis](analysis/), check the small examples and extremal constructions, and replay structural checks from the supplement. The [decision check](analysis/check_decisions.py) runs 32 searches over extensions on all 16 two-bit Boolean relations and 30 fixed-fork tests on the nonempty ones (Supplement B.4). It also enumerates deletion outcomes for 300 silent or single-sensor extensions (Supplement A.3). The last command rebuilds 304 graph constructions and the forward and reverse tap weights used for the prefix-capacity bounds. Omit `--retrace` to check the rates using saved weights. This commit fixes the source code, data, analysis and editable figures cited in Supplement F.1. The PDF inside this commit is from an earlier revision. Use the PDF linked at the top of this page for the text accompanying these calculations.
+The first command checks the stored results available in Git, the source list, Python syntax and selected mathematical certificates. It omits the replay that needs the large compressed hull file. The remaining commands recompute the three tables in [analysis](analysis/), check the small examples and extremal constructions, and replay structural checks from the supplement. The [decision check](analysis/check_decisions.py) runs 32 searches over extensions on all 16 two-bit Boolean relations and 30 fixed-fork tests on the nonempty ones (Supplement B.4). It also enumerates deletion outcomes for 300 silent or single-sensor extensions (Supplement A.3). The last command rebuilds 304 graph constructions and the forward and reverse tap weights used for the prefix-capacity bounds. Omit `--retrace` to check the rates using saved weights. The [source snapshot used in Supplement F.1](https://github.com/perceptie/deletion-responses-dag/tree/bd165eced0d2793f7fe75e23c60d29abe1f17162) fixes the calculation and drawing code. Use the PDF linked at the top of this page for the corresponding text.
 
 ### What the comparisons measure
 
