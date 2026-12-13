@@ -9,6 +9,7 @@
 #include <numeric>
 #include <set>
 #include <tuple>
+#include <utility>
 #include <vector>
 #include <sys/resource.h>
 using namespace std;
@@ -56,7 +57,7 @@ void enumerate(int N, const vector<T>& base,Op op,Visit visit,Finish finish){
     vector<array<vector<T>,2>> layer(N+1);
     for(int b=3;b<=N;b++){
         auto put=[&](int flag,T x){
-            if(seen[flag].insert(x).second)layer[b][flag].push_back(move(x));
+            if(seen[flag].insert(x).second)layer[b][flag].push_back(std::move(x));
         };
         if(b==3)for(auto x:base)put(1,x);
         for(bool series:{true,false}){
@@ -123,4 +124,3 @@ int main(int argc,char**argv){
             },[&](){single.flush();modules.flush();rays.flush();cout.flush();std::_Exit(0);});
     }
 }
-

@@ -9,6 +9,7 @@ python3 -B analysis/check_constructions.py
 python3 -B analysis/check_structures.py
 python3 -B analysis/check_four.py
 python3 -B analysis/check_ranges.py
+python3 -B analysis/check_capacity.py --retrace
 ```
 
 The first two commands recompute three tables in memory and check the saved CSVs. They use the standard library and the [instance generator](../corridor_case_study/models.py). With `--write`, the first replaces only `pairs.csv` and `corridors.csv`, the second only `continuations.csv`. These are post hoc calculations on archived synthetic instances, performed without retiming the solvers.
@@ -57,6 +58,8 @@ The digest covers the marked graph in generator order. Encode the vertex and edg
 [check_ranges.py](check_ranges.py) enumerates the records of the five-path example that ties in series. It also constructs 80 prescribed pairs of serial and context ranges at each of radii one and two. It verifies all four endpoints from the two ordinary and two augmented support functions by exact rational arithmetic.
 
 [check_four.py](check_four.py) verifies the remaining four-deletion case in Theorem 14. A hypothetical family of 37 insertion sets would give a connected multigraph whose incidence columns extend to an eleven-edge circulation. With 8 to 11 edges, respectively, the filtered enumerations contain 20, 966, 21,003 and 60,459 candidates. Their maximum counts of balanced four-subsets are 36, 30, 36 and 24. Four bundles and a silent bypass attain 36.
+
+[check_capacity.py](check_capacity.py) rebuilds the twelve building blocks of Section E, constructs a simple directed graph for each of the 304 recipes with the (32, 1) seed, counts paths by label and checks the partition of the 360 × 360 residue grid. It encloses the five bounded-width rates by rational arithmetic. With `--retrace`, it also reconstructs both tap scans for every residue modulo 5⁹ in all five dictionaries, including the mass carried by each tap. Without this option it reads the saved position weights. Python 3.10 or later speeds up the full scans with native bit counting.
 
 ## Timing boundaries
 

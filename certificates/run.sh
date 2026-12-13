@@ -42,7 +42,6 @@ case "$1" in
     cd round2_probeB_ttsp_hierarchy
     build long_digits
     python3 digit_search.py
-    python3 bounded_verify.py
     ;;
   topology)
     cd round2_probeB_ttsp_hierarchy
@@ -53,6 +52,8 @@ case "$1" in
     ;;
   grammar)
     cd round2_probeB_ttsp_hierarchy
+    # Both dictionary (digit_search.json) and topology (graph_checks) have finished.
+    python3 bounded_verify.py
     ./audit_dense empty_minimum.tsv < empty_costs.bin > dense_audit.tsv
     gzip -n1f empty_costs.bin
     python3 grammar.py
@@ -61,6 +62,9 @@ case "$1" in
     python3 audit_final.py
     gzip -n1f empty_minimum.tsv
     ;;
+  *)
+    echo "Unknown certificate task: $1" >&2
+    exit 2
+    ;;
 esac
 touch "../$1.complete"
-

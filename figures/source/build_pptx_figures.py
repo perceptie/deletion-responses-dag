@@ -318,7 +318,8 @@ def bypass():
         y=43+58*i
         panel("Original network" if not i else "Network with a leading observed edge")
         for x in (31,186):
-            a,_,_,_,b=source(x,y,66,10,2.55,False)
+            a,_,_,_,b=source(x,y,66,10,2.55,False,2.54)
+            text(x+13.6,y-8.7,"α",10,RED,True,True)
             s=(x-24,y) if i else a
             if i:
                 edge(s,a,True,2.55)
