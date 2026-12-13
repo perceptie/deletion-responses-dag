@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Finite checks for Theorem 6 and Supplement B.4, using integers only.
+
+Exercise both reductions on all Boolean relations on two bits. For the
+unrestricted extension compare complete response envelopes, independently
+of the directions proposed in the proof. Also expand short guarded traces
+and enumerate deletions, counting silent paths by their multiplicities.
+"""
+from collections import Counter
+from itertools import combinations, product
+
+
+def encode(mask, k):
+    """Forbid each false row by a clause. The first k input bits form u."""
+    rejected = [a for a in range(4) if not (mask >> a) & 1]
+    scale = 4 << k
+    unit = [scale * 10**j for j in range(len(rejected))]
+    high = scale * 10**len(rejected)
+    target = 11 * high + 4 * sum(unit)
+    items = []
+    for index in range(2):
+        for bit in (0, 1):
+            item = (10 if index == 0 else 1) * high
+            item += sum(v for row, v in zip(rejected, unit)
+                        if bit != ((row >> (1-index)) & 1))
+            if index < k and bit:
+                item += 1 << (k-1-index)
+            items.append(item)
+    for v in unit:
+        items.extend((v, 2*v))
+    return items, target
+
+
+def stages(items, peak):
+    total = sum(items)
+    m = 32 * total**3
+    b = m + peak - total
+    # At each stage index 0 denotes omission and 1 denotes selection.
+    pairs = [((2*m*m*b, 4*m*m*a), (b*(2*m*m + 2*m*a + a*a), 0))
+             for a in items]
+    return m, b, pairs
+
+
+def lines(pairs, allowed, multiplier):
+    """Compute every guard line by multiplying degree-one polynomials."""
+    assert len(pairs) == len(allowed)
+    states = [(multiplier, 0)]
+    for stage, choices in zip(pairs, allowed):
+        states = [(p*a, p*b + q*a) for p, q in states for bit in choices
+                  for a, b in (stage[bit],)]
+    return states
+
+
+def value(arr, n, d):
+    return max(p*n + q*d for p, q in arr)
+
+
+def reverses(left, right):
+    """Sweep both upper hulls in slope order for all x >= 1."""
+    def hull(arr):
+        out = []
+        for p, q in sorted(set(arr)):
+            while out:
+                a, b, n, d = out[-1]
+                if a < p and (b-q)*d > n*(p-a):
+                    break
+                out.pop()
+            start = (out[-1][1]-q, p-out[-1][0]) if out else (1, 1)
+            out.append((p, q, *start))
+        return out
+    p, q = hull(left), hull(right)
+    i = 0
+    for a, b, n, d in q:
+        # The maximum of (left - right) on each denominator segment
+        # occurs at an endpoint, since the difference there is convex.
+        while i+1 < len(p) and p[i+1][2]*d <= p[i+1][3]*n:
+            i += 1
+        if p[i][0]*n + p[i][1]*d > a*n + b*d:
+            return True
+    return p[-1][0] > q[-1][0]
+
+
+def reductions():
+    cases = fixed = any_suffix = 0
+    for mask, k in product(range(16), (1, 2)):
+        items, target = encode(mask, k)
+        feasible = {x >> (2-k) for x in range(4) if (mask >> x) & 1}
+        sums = {0}
+        for a in items:
+            sums |= {s+a for s in sums}
+        end = target + (1 << k) - 1
+        assert {s-target for s in sums if target <= s <= end} == feasible
+        assert all(abs(s-end) >= (1 << k) for s in sums if not target <= s <= end)
+        pick = [(0, 1)] * len(items)
+        if feasible:
+            m, _, pairs = stages(items, end)
+            force = pick[:]
+            force[2*k-2], force[2*k-1] = (0,), (1,)
+            p = lines(pairs, force, 8*m*m+1)
+            q = lines(pairs, pick, 8*m*m)
+            assert value(p, 1, 0) < value(q, 1, 0)
+            assert value(p, 1, 1) < value(q, 1, 1)
+            assert (value(p, 2, 1) > value(q, 2, 1)) == bool(max(feasible) & 1)
+            fixed += 1
+        all_items = items + [target] + [1 << i for i in range(k)]
+        m, b, pairs = stages(all_items, 0)
+        p = lines(pairs, [(0,)]*len(items) + [(1,)] + [(0, 1)]*k, 8*m*m)
+        q = lines(pairs, pick + [(0,)]*(k+1), 8*m*m+1)
+        assert value(p, 1, 0) < value(q, 1, 0)
+        assert value(p, 1, 1) < value(q, 1, 1)
+        assert reverses(p, q) == (len(feasible) < (1 << k))
+        any_suffix += 1
+        for u in range(1 << k):
+            num = 2 * (m + target + u - sum(all_items))
+            assert (value(p, num, b) > value(q, num, b)) == (u not in feasible)
+            cases += 1
+    print("fixed fork:", fixed, "arbitrary suffix:", any_suffix, "target queries:", cases)
+
+def expanded_traces():
+    """The marked fork stays unchanged as the deletion allowance increases."""
+    def traces(pairs, r):
+        partial = [((), 1)]
+        for i, choices in enumerate(pairs):
+            pieces = []
+            for bit, (a, b) in enumerate(choices):
+                def block(j):
+                    return tuple((i, bit, j, t) for t in range(r))
+                pieces.append((block(0)+block(2), a))
+                if b:
+                    pieces.append((block(0)+block(1)+block(2), b))
+            partial = [(u+v, x*y) for u, x in partial for v, y in pieces]
+        return partial
+
+    def records(paths, r, fork):
+        counts = Counter()
+        for u, weight in paths:
+            for tag in ((), ("fork",)) if fork else ((),):
+                word = u + tag
+                for j in range(r+1):
+                    for gone in combinations(range(len(word)), j):
+                        counts[tuple(v for idx, v in enumerate(word) if idx not in gone)] += weight
+        return counts
+
+    tests = 0
+    for items, r in product(((1,), (2, 3), (3, 3)), range(1, 5)):
+        _, _, pairs = stages(items, min(items))
+        pred = lines(pairs, [(0, 1)] * len(items), 1)
+        paths = traces(pairs, r)
+        for j in range(r+1):
+            by_word = records(paths, j, False)
+            assert () not in by_word
+            assert max(by_word.values()) == value(pred, 1, int(j == r))
+        actual = records(paths, r, True)
+        assert max(actual.values()) == value(pred, 2, 1)
+        tests += 1
+    print("guarded examples with expanded labels:", tests)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Assertions must be enabled")
+    reductions()
+    expanded_traces()

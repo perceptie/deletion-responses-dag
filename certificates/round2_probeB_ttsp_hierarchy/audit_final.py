@@ -67,8 +67,7 @@ def main():
     assert min(int(r["budget"]) for r in raw if r["class"]=="aff" and (r["a"],r["b"])==("1","4"))==15
     t=Path("timings.json")
     metadata=json.loads(t.read_text()) if t.exists() else {}
-    out=dict(hull_max=int(rays[-1]["B"]),dense_max=int(d[-1]["B"]),empty_max_pairs=int(d[-1]["empty"]),finite=result,positive_nonempty=ex,block_configs=560,observed_family_graphs=9,independent_overlap_through=min(len(orig),len(d))+2,environment=dict(host=subprocess.check_output(["hostname"],text=True).strip(),python=subprocess.check_output(["python3","-V"],text=True).strip(),compiler=subprocess.check_output(["g++","-dumpfullversion"],text=True).strip()),timings=metadata)
+    out=dict(hull_max=int(rays[-1]["B"]),dense_max=int(d[-1]["B"]),empty_max_pairs=int(d[-1]["empty"]),finite=result,positive_nonempty=ex,block_configs=560,observed_family_graphs=9,independent_overlap_through=min(len(orig),len(d))+2,environment=dict(host=subprocess.check_output(["hostname"],text=True).strip(),python=subprocess.check_output(["python3","-V"],text=True).strip(),compiler=subprocess.check_output(["g++","--version"],text=True).splitlines()[0]),timings=metadata)
     out["probe2_clean_offset_differences"]=comparisons
     Path("audit_final.json").write_text(json.dumps(out))
 if __name__=="__main__":main()
-

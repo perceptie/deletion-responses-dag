@@ -6,7 +6,7 @@
 
 Two sensors can distinguish six routes better in one layout than in another, both with and without a missed detection. Append the same fork to both layouts, allow one loss over the whole route, and the ranking reverses. The [first diagram](figures/assets/fig01_switch.pdf) shows the six traces. The [construction check](analysis/check_constructions.py) enumerates the records.
 
-We study which comparisons survive an extension, how large a graph can be needed to represent the answers and how many prefix records must be kept if the continuation is unknown. The repository contains the solvers, finite certificates and synthetic networks used to answer these questions.
+We study which comparisons survive an extension, how hard it is to decide a reversal, how large a graph can be needed to represent the answers and how many prefix records must be kept if the continuation is unknown. The repository contains the solvers, finite certificates and synthetic networks used to answer these questions.
 
 ## Run the checks
 
@@ -20,10 +20,11 @@ python3 -B analysis/check_constructions.py
 python3 -B analysis/check_structures.py
 python3 -B analysis/check_four.py
 python3 -B analysis/check_ranges.py
+python3 -B analysis/check_decisions.py
 python3 -B analysis/check_capacity.py --retrace
 ```
 
-The first command checks the stored results available in Git, the source list, Python syntax and selected mathematical certificates. It omits the replay that needs the large compressed hull file. The remaining commands recompute the three tables in [analysis](analysis/), check the small examples and extremal constructions, and replay structural checks from the supplement. The last command rebuilds 304 graph constructions and the forward and reverse tap weights used for the prefix-capacity bounds. Omit `--retrace` to check the rates using saved weights. This commit fixes the source code, data, analysis and editable figures cited in Supplement F.1. The PDF inside this commit is from an earlier revision. Use the PDF linked at the top of this page for the text accompanying these calculations.
+The first command checks the stored results available in Git, the source list, Python syntax and selected mathematical certificates. It omits the replay that needs the large compressed hull file. The remaining commands recompute the three tables in [analysis](analysis/), check the small examples and extremal constructions, and replay structural checks from the supplement. The [decision check](analysis/check_decisions.py) tests the two ranking reductions in Supplement B.4 on all Boolean relations on two bits. The last command rebuilds 304 graph constructions and the forward and reverse tap weights used for the prefix-capacity bounds. Omit `--retrace` to check the rates using saved weights. This commit fixes the source code, data, analysis and editable figures cited in Supplement F.1. The PDF inside this commit is from an earlier revision. Use the PDF linked at the top of this page for the text accompanying these calculations.
 
 ### What the comparisons measure
 
@@ -101,15 +102,101 @@ python3 -B src/examples_and_timing.py
 
 The reference host used two Xeon Platinum 8280L processors, 56 physical cores, 112 logical CPUs, 125.5 GiB of RAM, Ubuntu 24.04.2, GNU g++ 13.3.0, Boost 1.83 and Python 3.12.3. Builds use C++17 with `-O3 -Wall -Wextra -Werror`. The scripts use GNU time, timeout, prlimit and taskset.
 
-[run_fresh.sh](run_fresh.sh) creates a clean tree in `replays/` and uses the original CPU assignments. Its final baseline checks assume the reference hardware and compiler. On other hosts follow Supplement F.2 on a new 129-file copy. Choose a Linux CPU list `CORES` containing one logical CPU per selected physical core and a worker count `N` equal to the number selected. The road driver skips existing results.
+[run_fresh.sh](run_fresh.sh) makes a new tree under `replays/` for the original CPU assignments. Its hardware manifest and final checks assume the reference host, including its compiler, Python and Boost versions, CPU count and sibling mapping. The root `preflight.json` is produced by that wrapper. Keep those checks intact when testing the archived measurements.
 
-1. Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` to 1. Run `bash run_existing.sh build` in the clean root.
-2. For 2A–2D, in `synthesis_and_treewidth/synthesis`, create `results/` and use `taskset -c "$CORES" python3 -B synthesis_portable.py suite . --jobs "$N"`. Run the three `src/` scripts listed above.
-3. With at most 48 workers, run `python3 -B src/run.py C --jobs "$N"` in `synthesis_and_treewidth/treewidth` and `python3 -B src/run.py A B --jobs "$N"` in `auditing_and_multideletion/envdp` within the selected CPU mask.
-4. For 3A–3D, in `auditing_and_multideletion/auditing`, export `AUDIT_THREADS`, `CORE_THREADS`, `AUDIT_WORKERS` and `AUDIT_VERIFY_WORKERS` with value `$N`. Run the individual commands in the audit branch of [run_existing.sh](run_existing.sh) in order, adapting all CPU pins and `--jobs` arguments. The wrapper itself sets the four variables to 32. This includes the manifest, benchmarks, reductions, independent checks and reports.
-5. Run `bash certificates/run.sh PART` from the clean root for each of `context`, `codec`, `circuits`, `finite`, `dense`, `dictionary`, `topology` and `grammar` in order. The last stage runs `bounded_verify.py`, which needs both `digit_search.json` and the local `graph_checks` executable.
-6. Use `taskset -c "$CORES" python3 -B corridor_case_study/bench.py` followed by `python3 -B corridor_case_study/tables.py`. Use a separate fresh directory for a preliminary `--smoke` run.
-7. See the final steps of [run_fresh.sh](run_fresh.sh) for paired hull generation, summaries and host-specific verification.
+#### Other Linux hosts
+
+Use the following Bash commands in a separate, fresh 129-file tree. They follow Supplement F.2, including postprocessing. Both suite build scripts require **g++ 13.3.0**. Use Python 3.12 with assertions enabled, Boost headers under `/usr/include` and the tools listed above. Keep enough storage for temporary files, including a dense array of about 4.1 GiB. Run any `--smoke` test in a different copy because the road driver skips existing results.
+
+Select CPUs from your allowed affinity mask, one logical CPU per physical core. Set `CORES` to a Linux CPU list of 1 to 48 entries, for example `CORES=0-3` only if these CPUs meet those conditions. Use a dedicated Bash session. The first block sets `N` from the resulting mask and keeps both audit pools within it. The measurements are sequential across suites. The certificate tasks run in order, so `bounded_verify.py` runs in the last stage after both `digit_search.json` and `graph_checks` exist.
+
+```bash
+# Run in Bash from a fresh 129-file copy, with CORES already set.
+set -euo pipefail
+unset VERIFY_LIGHT
+export LC_ALL=C CXX=g++ PYTHONDONTWRITEBYTECODE=1
+python3 -B -c '
+import json
+from pathlib import Path
+listed = set(json.loads(Path("replay_inputs.json").read_text())["replay_inputs"])
+present = {p.as_posix() for p in Path(".").rglob("*") if p.is_file()}
+if present != listed:
+    raise SystemExit("Use a new copy with only the files in replay_inputs.json")'
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+pinned() { taskset -c "$CORES" "$@"; }
+N=$(pinned python3 -B -c '
+import os
+from pathlib import Path
+cpus = sorted(os.sched_getaffinity(0))
+def core(i):
+    base = Path(f"/sys/devices/system/cpu/cpu{i}/topology")
+    return tuple((base/key).read_text() for key in ("physical_package_id", "core_id"))
+if not __debug__ or not 1 <= len(cpus) <= 48 or len(set(map(core, cpus))) != len(cpus):
+    raise SystemExit("Enable assertions and select 1 to 48 distinct physical cores")
+print(len(cpus))')
+FIRST=$(pinned python3 -B -c 'import os; print(min(os.sched_getaffinity(0)))')
+export AUDIT_THREADS="$N" CORE_THREADS="$N" AUDIT_LIMIT_MIB=768
+export AUDIT_WORKERS="$N" AUDIT_VERIFY_WORKERS="$N"
+test ! -e local-environment.txt
+{
+    date -u
+    printf 'requested CPUs %s, worker count %s\n' "$CORES" "$N"
+    pinned python3 -B -c 'import os; print(sorted(os.sched_getaffinity(0)))'
+    g++ -dumpfullversion
+    python3 -V
+    grep '^#define BOOST_VERSION ' /usr/include/boost/version.hpp
+    lscpu
+} > local-environment.txt
+bash run_existing.sh build
+
+(
+    cd synthesis_and_treewidth/synthesis
+    mkdir -p results
+    pinned python3 -B synthesis_portable.py suite . --jobs "$N"
+    for tool in frontiers report examples_and_timing; do
+        taskset -c "$FIRST" python3 -B "src/$tool.py"
+    done
+)
+(cd synthesis_and_treewidth/treewidth && pinned python3 -B src/run.py C --jobs "$N")
+(cd auditing_and_multideletion/envdp && pinned python3 -B src/run.py A B --jobs "$N")
+(
+    cd auditing_and_multideletion/auditing
+    export TMPDIR="$PWD/build"
+    pinned python3 -B src/portable_benchmark.py manifest
+    pinned python3 -B src/portable_benchmark.py benchmark.py --jobs "$N"
+    pinned python3 -B src/portable_benchmark.py core_bench.py --jobs "$N"
+    pinned python3 -B src/suite1.py
+    pinned python3 -B src/dense_check.py
+    pinned python3 -B src/structural_detail.py
+    pinned python3 -B src/portable_benchmark.py reductions --jobs "$N"
+    pinned python3 -B src/literal_reduction.py
+    taskset -c "$FIRST" build/frontier
+    taskset -c "$FIRST" python3 -B src/verify_r2_regressions.py --report results/solver_regressions.json
+    pinned python3 -B src/report.py
+)
+for part in context codec circuits finite dense dictionary topology grammar; do
+    taskset -c "$FIRST" bash certificates/run.sh "$part"
+done
+pinned python3 -B corridor_case_study/bench.py
+taskset -c "$FIRST" python3 -B corridor_case_study/tables.py
+```
+
+Continue at the same directory in the same shell. Rebuild the 3A pairs, compute the TW, SP and R2 summaries, then verify the six components, summary statistics and 49 deterministic fingerprints. Keep any terminal log outside the measured directory. When all checks pass, the last two commands seal and verify the new files. A seal alone checks file integrity.
+
+```bash
+pinned python3 -B auditing_and_multideletion/auditing/replay_pairs.py --generate
+(cd synthesis_and_treewidth/treewidth/src && python3 -B -c 'import summarize; summarize.suite_c()')
+(cd auditing_and_multideletion/envdp/src && python3 -B -c 'import summarize; summarize.suite_a(); summarize.suite_b()')
+for part in sources synthesis auditing envdp certificates corridor; do
+    python3 -B verify_artifact.py --part "$part" --output "verification-$part.json"
+done
+python3 -B -c 'import summary_checks as s; print(s.audit(), s.flagship())'
+python3 -B -c 'from pathlib import Path; import baseline; print(baseline.check(Path.cwd()))'
+python3 -B seal.py write
+python3 -B seal.py verify
+```
+
+The new environment is recorded in `local-environment.txt` and the suite manifests. Keep the root `hardware.py` and the unqualified `verify_artifact.py` checks for the reference configuration, since they use its processor assignments or hardware assertions. Timeouts and memory limits can change completion counts and invalidate a comparison with the reference. Investigate any failed verification before reporting results. A different machine or execution schedule gives new timings.
 
 ## Software and figures
 
