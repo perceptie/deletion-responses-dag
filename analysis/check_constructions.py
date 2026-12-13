@@ -62,6 +62,10 @@ def five_vertices():
         words = [tuple(e for e in w if e in marked) for w in routes]
         pts = counts(words,2).values()
         assert tuple(map(max,zip(*pts)))+(max(map(sum,pts)),)==expected
+        if marked == layouts[0]:
+            assert all(x[-2] <= 2 and x[-1] <= 4 for x in pts)
+        else:
+            assert any(x[-2:] == (3,5) for x in pts)
         assert after(words,[(),(),(41,42),(43,44),(45,46)],2)==z
 
 
@@ -94,6 +98,17 @@ def realizes(p,q):
     assert min(d)>=0 and h(xq)==1
     sharp = sum(Q(p[i]-(p[i-1] if i else 0),q[i]) for i in range(m))
     assert h(xp) == sharp
+    if r:
+        # The same layouts are sharp for the one-sensor test. Scale
+        # a:b = 1:min(1,q_r/q_{r-1}-1) to integers, and count all
+        # matches, including those keeping the common suffix label.
+        a, b = q[-2], min(q[-2], q[-1] - q[-2])
+        suffix = [()]*a + [('external',)]*b
+        left, right = (after(words, suffix, r) for words in (P, Qwords))
+        assert left == a*p[-1] + b*p[-2]
+        assert right == a*q[-1]
+        if p[-1] < q[-1] and p[-2] < q[-2]:
+            assert 2*left < 3*right
     # At these rational weights one unit of bypass flow ties Q's best
     # ordinary record and augments P's co-maximizing empty record.
     through = [max(h(rows), 1 + h((hist.get((), (0,)*m),)))
@@ -107,11 +122,12 @@ if __name__=="__main__":
     for r in range(1,6):
         six_paths(r)
     five_vertices()
-    tested = 0
+    tested = single = 0
     for r in range(4):
         profiles = list(combinations_with_replacement(range(1,4),r+1))
         for p,q in product(profiles,repeat=2):
             realizes(p,q)
             tested += 1
+            single += int(r > 0)
     print("Six-path reversals at radii 1–5 and five-vertex priority reversal verified.")
-    print("Profile constructions verified:",tested)
+    print("Profile constructions verified:",tested,"with one-sensor bounds:",single)

@@ -5,6 +5,7 @@ Exercise both reductions on all Boolean relations on two bits. For the
 unrestricted extension compare complete response envelopes, independently
 of the directions proposed in the proof. Also expand short guarded traces
 and enumerate deletions, counting silent paths by their multiplicities.
+Test the sharp single-sensor bound by direct enumeration in two bundles.
 """
 from collections import Counter
 from itertools import combinations, product
@@ -101,7 +102,8 @@ def reductions():
             assert value(p, 1, 0) < value(q, 1, 0)
             assert value(p, 1, 1) < value(q, 1, 1)
             yes = bool(max(feasible) & 1)
-            assert (value(p, 2, 1) > value(q, 2, 1)) == yes
+            gap = value(p, 2, 1) - value(q, 2, 1)
+            assert gap != 0 and (gap > 0) == yes
             if yes:
                 assert value(p, 2, 1)*8*m*m == value(q, 2, 1)*(8*m*m+1)
             fixed += 1
@@ -119,9 +121,11 @@ def reductions():
             assert 0 < marked <= b
             for side in (p, q):
                 assert value(side, num, b) >= marked * value(side, 1, 1)
-            assert (value(p, num, b) > value(q, num, b)) == (u not in feasible)
+            gap = value(p, num, b) - value(q, num, b)
+            assert gap != 0 and (gap > 0) == (u not in feasible)
             cases += 1
     print("fixed fork:", fixed, "arbitrary suffix:", any_suffix, "target queries:", cases)
+
 
 def expanded_traces():
     """The marked fork stays unchanged as the deletion allowance increases."""
@@ -163,8 +167,41 @@ def expanded_traces():
     print("guarded examples with expanded labels:", tests)
 
 
+def one_sensor():
+    """List every deletion outcome on the two bundles of Supplement A."""
+    from check_constructions import counts, after
+    tested = 0
+    for r, n in product(range(1, 5), (2, 3, 4, 7, 12)):
+        a, b, c, d = [tuple((i, j) for j in range(r)) for i in range(4)]
+        p = [x+y for x, y in product((a, ()), [b] + [()]*(n-1))]
+        q = [x for x in (c, d) for _ in range(n)]
+        cp, cq = counts(p, r), counts(q, r)
+        assert cp[()] == (n-1,)*r + (2*n-1,)
+        assert all(all(x <= y for x, y in zip(v, cp[()])) for v in cp.values())
+        assert tuple(map(max, zip(*cq.values()))) == (n,)*r + (2*n,)
+        for silent, marked in product(range(4), repeat=2):
+            if silent + marked == 0:
+                continue
+            suffix = [()]*silent + [("fork",)]*marked
+            left = after(p, suffix, r)
+            right = after(q, suffix, r)
+            assert (2*n-1)*right <= 2*n*left <= (3*n-2)*right
+            assert 2*left < 3*right
+            if (n, silent, marked) == (4, 1, 2):
+                assert [max(v[r]+2*v[r-1] for v in y.values()) for y in (cp, cq)] == [13, 12]
+                assert (left, right) == (14, 16)
+            for paths, score in ((cp, left), (cq, right)):
+                assert score == max(max(silent*v[r]+marked*v[r-1], marked*v[r])
+                                    for v in paths.values())
+            if silent == marked == 1:
+                assert (left, right) == (3*n-2, 2*n)
+            tested += 1
+    print("one-sensor and silent extensions:", tested)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions must be enabled")
     reductions()
     expanded_traces()
+    one_sensor()
