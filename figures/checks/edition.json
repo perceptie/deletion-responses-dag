@@ -1,0 +1,175 @@
+{
+  "1": {
+    "mm": 164.4832,
+    "scripts": [
+      "′"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "868bcc52cdb47798fe92355e5301e402dd084cbad3f0ea9657d47d6fa0a50157",
+    "page": 2,
+    "file": "fig01_switch.pdf"
+  },
+  "2": {
+    "mm": 164.4832,
+    "scripts": [
+      "1"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "f9d2ae460c722bdc3bcc2dfa79bfab2e78e77bfea050b01e849bf176acfb3680",
+    "page": 3,
+    "file": "fig02_bypass.pdf"
+  },
+  "3": {
+    "mm": 164.4832,
+    "scripts": [
+      "11",
+      "14",
+      "2",
+      "5",
+      "8"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "5972a5e956ed7c0d3467abe4546ae30eeec699a9c3b86496bcdc52d8afea63ed",
+    "page": 9,
+    "file": "fig03_compilation.pdf"
+  },
+  "4": {
+    "mm": 164.4832,
+    "scripts": [],
+    "jpegs": [],
+    "rasters": [],
+    "old": "49e8e7e838a334b2acbe05111771b997a6aeb9037370bdef4aa1278badfc264e",
+    "page": 12,
+    "file": "fig04_budget.pdf"
+  },
+  "5": {
+    "mm": 164.4832,
+    "scripts": [
+      "2",
+      "S"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "a98c078570856492f84a399cad08b8391eb94b0f10f1f34307e9d43ca71dd1a2",
+    "page": 18,
+    "file": "fig05_rates.pdf"
+  },
+  "6": {
+    "mm": 164.4832,
+    "scripts": [
+      "1"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "20d15d956dee029e439079a6c785aa6fd260ea84c81bb3aa6c8e0c8a98e6aced",
+    "page": 19,
+    "file": "fig06_corridor.pdf"
+  },
+  "7": {
+    "mm": 164.4832,
+    "scripts": [
+      "1",
+      "2"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "db359b504c1e1c7798fcdb15bf9bf9cad2172167d2b6073279eb08d0d82ff962",
+    "page": 20,
+    "file": "fig07_layouts.pdf"
+  },
+  "8": {
+    "mm": 164.4832,
+    "scripts": [
+      "2"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "755516dc58884e32b30336c16f335ca996ea3d96c3c8d80514d5ca8b50c600c9",
+    "page": 21,
+    "file": "fig08_intervals.pdf"
+  },
+  "SF1": {
+    "mm": 164.4832,
+    "scripts": [
+      "0",
+      "1"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "45fd15264cc66bf133951a3d06fa233b0c8fbd76780b64405a61e8d6fd8b8412",
+    "page": 5,
+    "file": "sf01_gap.pdf"
+  },
+  "SF2": {
+    "mm": 164.4832,
+    "scripts": [
+      "1",
+      "2"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "6896896e25ea97bfd1f9799caf3ac22bd9e979d6b068fd58882c73e9ea9a0121",
+    "page": 14,
+    "file": "sf02_sharing.pdf"
+  },
+  "SF3": {
+    "mm": 164.4832,
+    "scripts": [
+      "2",
+      "group",
+      "radix"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "4d4fb786dc2693189880ea7b7a9dcb13e305d77671cc6ce1fb4b451147322e95",
+    "page": 15,
+    "file": "sf03_radix.pdf"
+  },
+  "SF4": {
+    "mm": 164.4832,
+    "scripts": [],
+    "jpegs": [],
+    "rasters": [],
+    "old": "37190cf53e76af50d365f60de644d4d043d54f60b498b97c43adf2e12c5552a9",
+    "page": 17,
+    "file": "sf04_cores.pdf"
+  },
+  "SF5": {
+    "mm": 164.4832,
+    "scripts": [
+      "(",
+      ")",
+      "0",
+      "𝑟"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "4829d8620805e8125e2f56905b87daaf25c1390dd5cbb9a81f643d2beca13eb5",
+    "page": 22,
+    "file": "sf05_switches.pdf"
+  },
+  "SF6": {
+    "mm": 164.4832,
+    "scripts": [
+      "1",
+      "2"
+    ],
+    "jpegs": [],
+    "rasters": [],
+    "old": "d9bed33265b57b95200c73cc7b3263d86c54fbdc4fddb4cb17f01e51f1672f77",
+    "page": 39,
+    "file": "sf06_coverage.pdf"
+  },
+  "SF7": {
+    "mm": 164.4832,
+    "scripts": [],
+    "jpegs": [],
+    "rasters": [],
+    "old": "9cfbd29b02884044e7c092751854faee4795ecaf4cc0dd0deb2e44c3514e0ff8",
+    "page": 40,
+    "file": "sf07_timings.pdf"
+  }
+}

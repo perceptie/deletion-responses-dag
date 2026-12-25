@@ -1,0 +1,1 @@
+[{"m": 2, "V": 26, "E": 34, "necessary_full_keys": 12, "sink_keys": 24, "peak": 24}, {"m": 4, "V": 56, "E": 78, "necessary_full_keys": 80, "sink_keys": 104, "peak": 104}, {"m": 8, "V": 106, "E": 156, "necessary_full_keys": 576, "sink_keys": 627, "peak": 627}]

@@ -1,0 +1,238 @@
+{
+  "build": {
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "diagnostics": "",
+    "executables": 2
+  },
+  "five_vertex": [
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "BruteForce",
+      "tolerance": "0",
+      "lines": [
+        [
+          2,
+          0
+        ]
+      ],
+      "at_2": 4
+    },
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "Exact",
+      "tolerance": "0",
+      "lines": [
+        [
+          2,
+          0
+        ]
+      ],
+      "at_2": 4
+    },
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "FPTAS",
+      "tolerance": "0.1",
+      "lines": [
+        [
+          2,
+          0
+        ]
+      ],
+      "at_2": 4
+    },
+    {
+      "ids": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "method": "BruteForce",
+      "tolerance": "0",
+      "lines": [
+        [
+          2,
+          0
+        ]
+      ],
+      "at_2": 4
+    },
+    {
+      "ids": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "method": "Exact",
+      "tolerance": "0",
+      "lines": [
+        [
+          2,
+          0
+        ]
+      ],
+      "at_2": 4
+    },
+    {
+      "ids": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "method": "FPTAS",
+      "tolerance": "0.1",
+      "lines": [
+        [
+          2,
+          0
+        ]
+      ],
+      "at_2": 4
+    }
+  ],
+  "permutations": [
+    {
+      "mode": "affine",
+      "seed": 20261130,
+      "labelled_graphs": 13,
+      "random_permutations": 12,
+      "solver_checks": 39,
+      "valid_core_certificates": 13,
+      "hull": [
+        [
+          1,
+          4
+        ]
+      ],
+      "A": 1,
+      "Z": 1,
+      "B": 4,
+      "core_edges": 11,
+      "core_vertices": 8,
+      "deleted": 1
+    },
+    {
+      "mode": "const",
+      "seed": 20261130,
+      "labelled_graphs": 13,
+      "random_permutations": 12,
+      "solver_checks": 39,
+      "valid_core_certificates": 13,
+      "hull": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "A": 1,
+      "Z": 4,
+      "B": 0,
+      "core_edges": 10,
+      "core_vertices": 8,
+      "deleted": 1
+    }
+  ],
+  "cycle_rejections": 4,
+  "other_graph_rejections": 20,
+  "method_tolerance_rejections": 6,
+  "mode_errors": {
+    "Exact 0.1": {
+      "exit_code": 2,
+      "stderr": "tolerance must be 0 except for FPTAS"
+    },
+    "GapDAG 0.1": {
+      "exit_code": 2,
+      "stderr": "tolerance must be 0 except for FPTAS"
+    },
+    "Pareto 0.1": {
+      "exit_code": 2,
+      "stderr": "tolerance must be 0 except for FPTAS"
+    },
+    "NoPrune 0.1": {
+      "exit_code": 2,
+      "stderr": "tolerance must be 0 except for FPTAS"
+    },
+    "CycleBound 0.1": {
+      "exit_code": 2,
+      "stderr": "tolerance must be 0 except for FPTAS"
+    },
+    "BruteForce 0.1": {
+      "exit_code": 2,
+      "stderr": "tolerance must be 0 except for FPTAS"
+    },
+    "Foo 0": {
+      "exit_code": 2,
+      "stderr": "unknown method: Foo"
+    }
+  },
+  "unknown_mode_rejections": 1,
+  "malformed_FPTAS_rejections": 11,
+  "ttsp": {
+    "vertices": 482,
+    "edges": 826,
+    "graph_sha256": "c5127cd6b49b382867934f7166d2e8a238692d66ab14dfc549ed9282b264ba02",
+    "exact_width": 3,
+    "fptas_widths": {
+      "1e-22": 3,
+      "1e-400": 3
+    },
+    "critical_tolerances": [
+      "743827170163580306605710104154321574162038083601853121006945409932099125444444444444444444444444444444444444444444444443700617274280864137838734340290122870282406360842591323437499034512345319/171467766803840899176954836076817907750343788065845146776408019890262437757202697530864500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "13388889062944445518902781874777788334916685504833356178125017378777784258/3086419802469136185185187049382722339506188185185212641975344358024723879629648555555561",
+      "6694444531472222759451390937388894167458342752416678089062508689388892129000000000000000000000000000000000000000000000006694444531472222759451390937388894167458342752416678089062508689388892129/1543209901234568092592593524691361169753094092592606320987672179012361939814824277777780500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "critical_widths": [
+      3,
+      2,
+      2
+    ]
+  },
+  "host": "linux-xeon-8280l",
+  "kernel": "6.11.0-26-generic",
+  "affinity": [
+    0
+  ],
+  "omp_num_threads": "1",
+  "status": "passed",
+  "failures": 0,
+  "sources_sha256": {
+    "solver.cpp": "6679b2cae20aa6012dd245e073da8d2316676757dabf10592387c7e79aebdfec",
+    "core_solver.cpp": "e314cb6373243d81087e050fbc9c7df4a239e629031dc54313035a34fbf3023d",
+    "verify_r2_regressions.py": "95717f074612761176790943e8697501783e2f3bf95dbb1fe39a84edc190ad55"
+  }
+}
