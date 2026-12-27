@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+replays/
+*.log
+*.complete
+**/build/
+**/tmp/
+/records/
+/auditing_and_multideletion/auditing/results/paired_hulls.jsonl.gz
+/certificates/round2_probeB_ttsp_hierarchy/empty_costs.bin.gz

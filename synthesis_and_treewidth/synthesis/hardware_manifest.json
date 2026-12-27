@@ -1,0 +1,24 @@
+{
+  "hostname": "linux-xeon-8280l",
+  "os": "Linux-6.11.0-26-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "logical_cpus": 112,
+  "pool_workers": 48,
+  "seed": 20261130,
+  "started_utc": "2026-12-06T06:03:43.989195+00:00",
+  "finished_suite_utc": "2026-12-06T06:04:50.542620+00:00",
+  "suite_seconds": 66.553,
+  "source_sha256": {
+    "src/citation_snapshot.py": "3cab9d7c00ab1fd3c7eb1ed43864fe9f453384fd0ac603ad4e72f539686e6038",
+    "src/compiler.py": "a30b24683ccec4028711f63f0bb93bf876cbc6b6afd6cd2d8f7ae734279802ae",
+    "src/examples_and_timing.py": "f23dfb6328e64448500c4b64c44641961fb9c46a0990aac6a3c51cf0518ba1ae",
+    "src/figures.py": "74d901a0dbefe538df00b165ce36fdc0e923a2ef9e26a228c7d291a447141d7b",
+    "src/frontiers.py": "a6fcc69f222b350f14589dbc13de397c669e7e8b4fc37b16d84a217aadd28da2",
+    "src/inputs.py": "98a1eb9350560cb6a821a44f1ecba5f55325c8068bcd7b12ef813ec271d6f2f1",
+    "src/receipt.py": "ab5a8ab963c0670338352f99d2897177f1e308479eb914378ff6e4091970ae6f",
+    "src/report.py": "c8fd788f82b0b6a8a025314e069bac17037cd82d5e50e319a4d50fd99e04155c",
+    "src/suite.py": "0f4e6b7ede3e1773276dcba3d1474dfc7e1801de576b8d02355797cca5e26a52",
+    "src/verify.py": "238d8b6194e1eb0e6a398a7d3eb08b585bca1565880d6aa18a768a474a47c096"
+  },
+  "portable_driver_sha256": "adf1a8b346d00e5243920c387478c71fd92a0a6d8d4bb47762de68b959834de7"
+}

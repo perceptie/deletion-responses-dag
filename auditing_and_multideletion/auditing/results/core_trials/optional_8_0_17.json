@@ -1,0 +1,1 @@
+{"family": "optional", "size": 8, "target_fraction": 0, "seed": 17, "H": 2, "V": 17, "E": 24, "solver_revision": 2, "cpu": [0], "sha256": "89908c73acbc5d969769378b7fb65041bdc7e6c0871492a52d47f10e419b76e7", "peak_rss_kib": 13384, "process_ms": 27.784290999989025, "status": "ok", "accept": false, "expected": false, "A": 1, "Z": 0, "B1": 8, "correct": true, "recognition_ms": 0.0495}

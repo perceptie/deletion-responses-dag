@@ -1,0 +1,717 @@
+{
+  "host": "linux-xeon-8280l",
+  "lscpu": {
+    "lscpu": [
+      {
+        "field": "Architecture:",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU op-mode(s):",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Address sizes:",
+        "data": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "Byte Order:",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "112"
+      },
+      {
+        "field": "On-line CPU(s) list:",
+        "data": "0-111"
+      },
+      {
+        "field": "Vendor ID:",
+        "data": "GenuineIntel"
+      },
+      {
+        "field": "Model name:",
+        "data": "Intel(R) Xeon(R) Platinum 8280L CPU @ 2.60GHz"
+      },
+      {
+        "field": "CPU family:",
+        "data": "6"
+      },
+      {
+        "field": "Model:",
+        "data": "85"
+      },
+      {
+        "field": "Thread(s) per core:",
+        "data": "2"
+      },
+      {
+        "field": "Core(s) per socket:",
+        "data": "28"
+      },
+      {
+        "field": "Socket(s):",
+        "data": "2"
+      },
+      {
+        "field": "Stepping:",
+        "data": "5"
+      },
+      {
+        "field": "CPU(s) scaling MHz:",
+        "data": "30%"
+      },
+      {
+        "field": "CPU max MHz:",
+        "data": "3900.0000"
+      },
+      {
+        "field": "CPU min MHz:",
+        "data": "1000.0000"
+      },
+      {
+        "field": "BogoMIPS:",
+        "data": "5200.00"
+      },
+      {
+        "field": "Flags:",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 intel_ppin ssbd mba ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi pku ospke md_clear flush_l1d arch_capabilities"
+      },
+      {
+        "field": "Virtualization:",
+        "data": "VT-x"
+      },
+      {
+        "field": "L1d cache:",
+        "data": "1.8 MiB (56 instances)"
+      },
+      {
+        "field": "L1i cache:",
+        "data": "1.8 MiB (56 instances)"
+      },
+      {
+        "field": "L2 cache:",
+        "data": "56 MiB (56 instances)"
+      },
+      {
+        "field": "L3 cache:",
+        "data": "77 MiB (2 instances)"
+      },
+      {
+        "field": "NUMA node(s):",
+        "data": "2"
+      },
+      {
+        "field": "NUMA node0 CPU(s):",
+        "data": "0-27,56-83"
+      },
+      {
+        "field": "NUMA node1 CPU(s):",
+        "data": "28-55,84-111"
+      },
+      {
+        "field": "Vulnerability Gather data sampling:",
+        "data": "Vulnerable: No microcode"
+      },
+      {
+        "field": "Vulnerability Itlb multihit:",
+        "data": "KVM: Mitigation: VMX disabled"
+      },
+      {
+        "field": "Vulnerability L1tf:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mds:",
+        "data": "Mitigation; Clear CPU buffers; SMT vulnerable"
+      },
+      {
+        "field": "Vulnerability Meltdown:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mmio stale data:",
+        "data": "Mitigation; Clear CPU buffers; SMT vulnerable"
+      },
+      {
+        "field": "Vulnerability Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Retbleed:",
+        "data": "Mitigation; IBRS"
+      },
+      {
+        "field": "Vulnerability Spec rstack overflow:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerability Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerability Spectre v2:",
+        "data": "Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected"
+      },
+      {
+        "field": "Vulnerability Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsx async abort:",
+        "data": "Mitigation; Clear CPU buffers; SMT vulnerable"
+      }
+    ]
+  },
+  "physical_core_siblings": {
+    "0/0": [
+      0,
+      56
+    ],
+    "0/1": [
+      1,
+      57
+    ],
+    "0/2": [
+      2,
+      58
+    ],
+    "0/3": [
+      3,
+      59
+    ],
+    "0/4": [
+      4,
+      60
+    ],
+    "0/5": [
+      5,
+      61
+    ],
+    "0/6": [
+      6,
+      62
+    ],
+    "0/8": [
+      7,
+      63
+    ],
+    "0/9": [
+      8,
+      64
+    ],
+    "0/10": [
+      9,
+      65
+    ],
+    "0/11": [
+      10,
+      66
+    ],
+    "0/12": [
+      11,
+      67
+    ],
+    "0/13": [
+      12,
+      68
+    ],
+    "0/14": [
+      13,
+      69
+    ],
+    "0/16": [
+      14,
+      70
+    ],
+    "0/17": [
+      15,
+      71
+    ],
+    "0/18": [
+      16,
+      72
+    ],
+    "0/19": [
+      17,
+      73
+    ],
+    "0/20": [
+      18,
+      74
+    ],
+    "0/21": [
+      19,
+      75
+    ],
+    "0/22": [
+      20,
+      76
+    ],
+    "0/24": [
+      21,
+      77
+    ],
+    "0/25": [
+      22,
+      78
+    ],
+    "0/26": [
+      23,
+      79
+    ],
+    "0/27": [
+      24,
+      80
+    ],
+    "0/28": [
+      25,
+      81
+    ],
+    "0/29": [
+      26,
+      82
+    ],
+    "0/30": [
+      27,
+      83
+    ],
+    "1/0": [
+      28,
+      84
+    ],
+    "1/1": [
+      29,
+      85
+    ],
+    "1/2": [
+      30,
+      86
+    ],
+    "1/3": [
+      31,
+      87
+    ],
+    "1/4": [
+      32,
+      88
+    ],
+    "1/5": [
+      33,
+      89
+    ],
+    "1/6": [
+      34,
+      90
+    ],
+    "1/8": [
+      35,
+      91
+    ],
+    "1/9": [
+      36,
+      92
+    ],
+    "1/10": [
+      37,
+      93
+    ],
+    "1/11": [
+      38,
+      94
+    ],
+    "1/12": [
+      39,
+      95
+    ],
+    "1/13": [
+      40,
+      96
+    ],
+    "1/14": [
+      41,
+      97
+    ],
+    "1/16": [
+      42,
+      98
+    ],
+    "1/17": [
+      43,
+      99
+    ],
+    "1/18": [
+      44,
+      100
+    ],
+    "1/19": [
+      45,
+      101
+    ],
+    "1/20": [
+      46,
+      102
+    ],
+    "1/21": [
+      47,
+      103
+    ],
+    "1/22": [
+      48,
+      104
+    ],
+    "1/24": [
+      49,
+      105
+    ],
+    "1/25": [
+      50,
+      106
+    ],
+    "1/26": [
+      51,
+      107
+    ],
+    "1/27": [
+      52,
+      108
+    ],
+    "1/28": [
+      53,
+      109
+    ],
+    "1/29": [
+      54,
+      110
+    ],
+    "1/30": [
+      55,
+      111
+    ]
+  },
+  "physical_cores": 56,
+  "logical_cpus": 112,
+  "kernel": "Linux linux-xeon-8280l 6.11.0-26-generic #26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Apr 17 19:20:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.2 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.2 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "boost": [
+    "#define BOOST_VERSION 108300",
+    "#define BOOST_LIB_VERSION \"1_83\""
+  ],
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "first_timed_suite_utc": "2026-12-06T06:03:43.989195+00:00",
+  "synthesis_end": "2026-12-06T06:04:50.542620+00:00",
+  "synthesis_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "treewidth_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "envdp_cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "audit_trial_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "certificate_cpus": {
+    "context": 48,
+    "codec": 49,
+    "circuits": 50,
+    "finite": 51,
+    "dense": 52,
+    "dictionary": 53,
+    "topology": 54,
+    "grammar": 55
+  },
+  "corridor_cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "preflight": {
+    "hostname": "linux-xeon-8280l",
+    "initial_uptime_output": "14:02:21 up 2:58, 3 users, load average: 0.07, 0.09, 0.09",
+    "date_local": "2026-12-06",
+    "timezone": "Asia/Shanghai",
+    "free_h_available_gib": 116,
+    "df_h_home_available_gib": 754,
+    "remote_project_preexisting": false
+  },
+  "boundaries": {
+    "treewidth": {
+      "C": {
+        "start": {
+          "time_utc": "2026-12-06T06:05:52Z",
+          "loadavg": [
+            4.08935546875,
+            2.21142578125,
+            0.9228515625
+          ],
+          "meminfo": "MemTotal:       131606364 kB\nMemFree:        110981112 kB\nMemAvailable:   117526272 kB\nBuffers:          771912 kB\nCached:          6071140 kB\nSwapCached:            0 kB\nActive:          8523868 kB\nInactive:        5399240 kB\nActive(anon):    7096144 kB\nInactive(anon):        0 kB\nActive(file):    1427724 kB\nInactive(file):  5399240 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             26852 kB\nWriteback:             0 kB\nAnonPages:       7052524 kB\nMapped:           663596 kB\nShmem:             16076 kB\nKReclaimable:     650684 kB\nSlab:            1772244 kB\nSReclaimable:     650684 kB\nSUnreclaim:      1121560 kB\nKernelStack:       39248 kB\nPageTables:        72924 kB\nSecPageTables:     16376 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   19839304 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      304968 kB\nVmallocChunk:          0 kB\nPercpu:           304640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n"
+        },
+        "end": {
+          "time_utc": "2026-12-06T06:05:55Z",
+          "loadavg": [
+            7.84619140625,
+            3.021484375,
+            1.19189453125
+          ],
+          "meminfo": "MemTotal:       131606364 kB\nMemFree:        107862784 kB\nMemAvailable:   114766600 kB\nBuffers:          773552 kB\nCached:          6418864 kB\nSwapCached:            0 kB\nActive:         10046612 kB\nInactive:        5748412 kB\nActive(anon):    8618892 kB\nInactive(anon):        0 kB\nActive(file):    1427720 kB\nInactive(file):  5748412 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            374468 kB\nWriteback:             0 kB\nAnonPages:       8598928 kB\nMapped:           663952 kB\nShmem:             16140 kB\nKReclaimable:     660172 kB\nSlab:            1786164 kB\nSReclaimable:     660172 kB\nSUnreclaim:      1125992 kB\nKernelStack:       39488 kB\nPageTables:        77376 kB\nSecPageTables:     16388 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   21172516 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      305048 kB\nVmallocChunk:          0 kB\nPercpu:           304640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n"
+        }
+      }
+    },
+    "envdp": {
+      "A": {
+        "start": {
+          "time_utc": "2026-12-06T06:05:52Z",
+          "loadavg": [
+            4.08935546875,
+            2.21142578125,
+            0.9228515625
+          ],
+          "meminfo": "MemTotal:       131606364 kB\nMemFree:        111063960 kB\nMemAvailable:   117609120 kB\nBuffers:          771912 kB\nCached:          6071140 kB\nSwapCached:            0 kB\nActive:          8424944 kB\nInactive:        5399240 kB\nActive(anon):    6997220 kB\nInactive(anon):        0 kB\nActive(file):    1427724 kB\nInactive(file):  5399240 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             26852 kB\nWriteback:             0 kB\nAnonPages:       6990732 kB\nMapped:           663596 kB\nShmem:             16076 kB\nKReclaimable:     650684 kB\nSlab:            1771216 kB\nSReclaimable:     650684 kB\nSUnreclaim:      1120532 kB\nKernelStack:       38864 kB\nPageTables:        71220 kB\nSecPageTables:     16376 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   19562980 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      304584 kB\nVmallocChunk:          0 kB\nPercpu:           304640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n"
+        },
+        "end": {
+          "time_utc": "2026-12-06T06:05:57Z",
+          "loadavg": [
+            7.84619140625,
+            3.021484375,
+            1.19189453125
+          ],
+          "meminfo": "MemTotal:       131606364 kB\nMemFree:        107573268 kB\nMemAvailable:   115527172 kB\nBuffers:          773572 kB\nCached:          7439328 kB\nSwapCached:            0 kB\nActive:          8643712 kB\nInactive:        6769032 kB\nActive(anon):    7215992 kB\nInactive(anon):        0 kB\nActive(file):    1427720 kB\nInactive(file):  6769032 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:           1365536 kB\nWriteback:             0 kB\nAnonPages:       7209116 kB\nMapped:           663748 kB\nShmem:             16108 kB\nKReclaimable:     689640 kB\nSlab:            1818240 kB\nSReclaimable:     689640 kB\nSUnreclaim:      1128600 kB\nKernelStack:       38736 kB\nPageTables:        71188 kB\nSecPageTables:     16404 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   19571992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      304552 kB\nVmallocChunk:          0 kB\nPercpu:           304640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n"
+        }
+      },
+      "B": {
+        "start": {
+          "time_utc": "2026-12-06T06:05:57Z",
+          "loadavg": [
+            7.84619140625,
+            3.021484375,
+            1.19189453125
+          ],
+          "meminfo": "MemTotal:       131606364 kB\nMemFree:        107573268 kB\nMemAvailable:   115528180 kB\nBuffers:          773572 kB\nCached:          7440336 kB\nSwapCached:            0 kB\nActive:          8643712 kB\nInactive:        6770040 kB\nActive(anon):    7215992 kB\nInactive(anon):        0 kB\nActive(file):    1427720 kB\nInactive(file):  6770040 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:           1366544 kB\nWriteback:             0 kB\nAnonPages:       7209116 kB\nMapped:           663748 kB\nShmem:             16108 kB\nKReclaimable:     689640 kB\nSlab:            1818240 kB\nSReclaimable:     689640 kB\nSUnreclaim:      1128600 kB\nKernelStack:       38736 kB\nPageTables:        71188 kB\nSecPageTables:     16404 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   19571992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      304552 kB\nVmallocChunk:          0 kB\nPercpu:           304640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n"
+        },
+        "end": {
+          "time_utc": "2026-12-06T06:07:29Z",
+          "loadavg": [
+            35.3056640625,
+            13.583984375,
+            5.12353515625
+          ],
+          "meminfo": "MemTotal:       131606364 kB\nMemFree:        100076752 kB\nMemAvailable:   111267736 kB\nBuffers:          774132 kB\nCached:         10585340 kB\nSwapCached:            0 kB\nActive:         14437976 kB\nInactive:        9915360 kB\nActive(anon):   13010100 kB\nInactive(anon):        0 kB\nActive(file):    1427876 kB\nInactive(file):  9915360 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            124104 kB\nWriteback:             0 kB\nAnonPages:      13004892 kB\nMapped:           664044 kB\nShmem:             16100 kB\nKReclaimable:     780236 kB\nSlab:            1921248 kB\nSReclaimable:     780236 kB\nSUnreclaim:      1141012 kB\nKernelStack:       40336 kB\nPageTables:        85920 kB\nSecPageTables:     16416 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   25306408 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      305272 kB\nVmallocChunk:          0 kB\nPercpu:           304640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n"
+        }
+      }
+    }
+  },
+  "recorded_utc": "2026-12-06T06:24:43.093634+00:00",
+  "end_load_average": [
+    3.41845703125,
+    11.623046875,
+    13.4189453125
+  ],
+  "end_meminfo": "MemTotal:       131606364 kB\nMemFree:        113188756 kB\nMemAvailable:   121440868 kB\nBuffers:          785356 kB\nCached:          7692972 kB\nSwapCached:            0 kB\nActive:          4928284 kB\nInactive:        7033420 kB\nActive(anon):    3499496 kB\nInactive(anon):        0 kB\nActive(file):    1428788 kB\nInactive(file):  7033420 kB\nUnevictable:        8920 kB\nMlocked:               0 kB\nSwapTotal:      15000572 kB\nSwapFree:       15000572 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               536 kB\nWriteback:             0 kB\nAnonPages:       3492724 kB\nMapped:           665096 kB\nShmem:             16104 kB\nKReclaimable:     722392 kB\nSlab:            1869684 kB\nSReclaimable:     722392 kB\nSUnreclaim:      1147292 kB\nKernelStack:       39024 kB\nPageTables:        64468 kB\nSecPageTables:     16748 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    80803752 kB\nCommitted_AS:   15324072 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      304328 kB\nVmallocChunk:          0 kB\nPercpu:           308672 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      988972 kB\nDirectMap2M:    10186752 kB\nDirectMap1G:    124780544 kB\n",
+  "measurement": "Single-thread kernels inherit one physical CPU. Parallel jobs still share LLC, DRAM, NUMA and frequency/power budgets.",
+  "plots": "Two synthesis PNGs were rendered on the Mac from the fresh CSVs with Matplotlib 3.11.2.",
+  "audit_start_utc": "2026-12-06T06:06:08.202080+00:00",
+  "audit_end_utc": "2026-12-06T06:22:14.797677+00:00",
+  "certificate_stage_ends_utc": {
+    "dense": "2026-12-06T06:06:01.801735+00:00",
+    "grammar": "2026-12-06T06:08:54.672724+00:00",
+    "dictionary": "2026-12-06T06:05:17.941737+00:00",
+    "codec": "2026-12-06T06:04:42.174739+00:00",
+    "context": "2026-12-06T06:04:54.209739+00:00",
+    "finite": "2026-12-06T06:06:37.385733+00:00",
+    "topology": "2026-12-06T06:04:58.870739+00:00",
+    "circuits": "2026-12-06T06:04:48.134739+00:00"
+  },
+  "corridor_first_and_last_completed_record_utc": [
+    "2026-12-06T06:07:47.377728+00:00",
+    "2026-12-06T06:08:25.823726+00:00"
+  ],
+  "corridor_limit_seconds": 30,
+  "corridor_memory_cap_mib": {
+    "r1": 768,
+    "r2": 2048
+  },
+  "offline_3a_hull_replay_cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ]
+}

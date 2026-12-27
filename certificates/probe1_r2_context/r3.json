@@ -1,0 +1,7 @@
+{
+  "cases": 250,
+  "queries": 3500,
+  "pure_three_word_instances": 230,
+  "max_local": 4,
+  "failures": []
+}

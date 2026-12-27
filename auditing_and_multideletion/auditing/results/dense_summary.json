@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "dense.N_all_columns": 209167,
+    "dense.eta_all_columns": 209167,
+    "dense.Z": 31910,
+    "dense.witness": 31910,
+    "sum_vertex_pairs": 1556533
+  },
+  "failures": []
+}

@@ -1,0 +1,4506 @@
+{
+  "rows": [
+    {
+      "seed": 410000,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 10,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410001,
+      "V": 5,
+      "E": 9,
+      "paths": 6,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410002,
+      "V": 6,
+      "E": 11,
+      "paths": 9,
+      "words": 18,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410003,
+      "V": 7,
+      "E": 14,
+      "paths": 9,
+      "words": 43,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410004,
+      "V": 8,
+      "E": 16,
+      "paths": 11,
+      "words": 97,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410005,
+      "V": 9,
+      "E": 20,
+      "paths": 20,
+      "words": 83,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410006,
+      "V": 10,
+      "E": 16,
+      "paths": 12,
+      "words": 165,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410007,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410008,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 7,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410009,
+      "V": 6,
+      "E": 12,
+      "paths": 9,
+      "words": 60,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410010,
+      "V": 7,
+      "E": 18,
+      "paths": 28,
+      "words": 82,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410011,
+      "V": 8,
+      "E": 17,
+      "paths": 11,
+      "words": 47,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410012,
+      "V": 9,
+      "E": 22,
+      "paths": 22,
+      "words": 84,
+      "peak": 16,
+      "sink": 16
+    },
+    {
+      "seed": 410013,
+      "V": 10,
+      "E": 19,
+      "paths": 12,
+      "words": 158,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410014,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410015,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 9,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410016,
+      "V": 6,
+      "E": 11,
+      "paths": 9,
+      "words": 17,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410017,
+      "V": 7,
+      "E": 15,
+      "paths": 14,
+      "words": 76,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410018,
+      "V": 8,
+      "E": 18,
+      "paths": 16,
+      "words": 208,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410019,
+      "V": 9,
+      "E": 21,
+      "paths": 16,
+      "words": 87,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410020,
+      "V": 10,
+      "E": 20,
+      "paths": 12,
+      "words": 47,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410021,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 3,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410022,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 25,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410023,
+      "V": 6,
+      "E": 12,
+      "paths": 8,
+      "words": 27,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410024,
+      "V": 7,
+      "E": 13,
+      "paths": 8,
+      "words": 16,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410025,
+      "V": 8,
+      "E": 15,
+      "paths": 9,
+      "words": 38,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410026,
+      "V": 9,
+      "E": 14,
+      "paths": 14,
+      "words": 133,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410027,
+      "V": 10,
+      "E": 21,
+      "paths": 15,
+      "words": 54,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410028,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 4,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410029,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 16,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410030,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 15,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410031,
+      "V": 7,
+      "E": 11,
+      "paths": 7,
+      "words": 46,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410032,
+      "V": 8,
+      "E": 16,
+      "paths": 10,
+      "words": 47,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410033,
+      "V": 9,
+      "E": 18,
+      "paths": 14,
+      "words": 43,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410034,
+      "V": 10,
+      "E": 25,
+      "paths": 40,
+      "words": 380,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410035,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 8,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410036,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410037,
+      "V": 6,
+      "E": 8,
+      "paths": 4,
+      "words": 27,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410038,
+      "V": 7,
+      "E": 16,
+      "paths": 16,
+      "words": 113,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410039,
+      "V": 8,
+      "E": 18,
+      "paths": 17,
+      "words": 110,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410040,
+      "V": 9,
+      "E": 18,
+      "paths": 14,
+      "words": 32,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410041,
+      "V": 10,
+      "E": 18,
+      "paths": 20,
+      "words": 36,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410042,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 6,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410043,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410044,
+      "V": 6,
+      "E": 12,
+      "paths": 12,
+      "words": 81,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410045,
+      "V": 7,
+      "E": 16,
+      "paths": 16,
+      "words": 55,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410046,
+      "V": 8,
+      "E": 16,
+      "paths": 16,
+      "words": 63,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410047,
+      "V": 9,
+      "E": 25,
+      "paths": 22,
+      "words": 114,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410048,
+      "V": 10,
+      "E": 20,
+      "paths": 13,
+      "words": 70,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410049,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410050,
+      "V": 5,
+      "E": 7,
+      "paths": 5,
+      "words": 5,
+      "peak": 4,
+      "sink": 3
+    },
+    {
+      "seed": 410051,
+      "V": 6,
+      "E": 12,
+      "paths": 8,
+      "words": 25,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410052,
+      "V": 7,
+      "E": 13,
+      "paths": 13,
+      "words": 64,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410053,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 85,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410054,
+      "V": 9,
+      "E": 20,
+      "paths": 17,
+      "words": 28,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410055,
+      "V": 10,
+      "E": 22,
+      "paths": 17,
+      "words": 102,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410056,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 7,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410057,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 34,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410058,
+      "V": 6,
+      "E": 12,
+      "paths": 9,
+      "words": 25,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410059,
+      "V": 7,
+      "E": 16,
+      "paths": 19,
+      "words": 130,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410060,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 74,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410061,
+      "V": 9,
+      "E": 21,
+      "paths": 21,
+      "words": 110,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410062,
+      "V": 10,
+      "E": 21,
+      "paths": 15,
+      "words": 33,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410063,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410064,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410065,
+      "V": 6,
+      "E": 11,
+      "paths": 10,
+      "words": 45,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410066,
+      "V": 7,
+      "E": 14,
+      "paths": 10,
+      "words": 22,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410067,
+      "V": 8,
+      "E": 15,
+      "paths": 11,
+      "words": 80,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410068,
+      "V": 9,
+      "E": 23,
+      "paths": 23,
+      "words": 163,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410069,
+      "V": 10,
+      "E": 26,
+      "paths": 26,
+      "words": 222,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410070,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 4,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410071,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410072,
+      "V": 6,
+      "E": 12,
+      "paths": 10,
+      "words": 23,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410073,
+      "V": 7,
+      "E": 17,
+      "paths": 14,
+      "words": 91,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410074,
+      "V": 8,
+      "E": 17,
+      "paths": 13,
+      "words": 28,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410075,
+      "V": 9,
+      "E": 20,
+      "paths": 28,
+      "words": 193,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410076,
+      "V": 10,
+      "E": 21,
+      "paths": 17,
+      "words": 83,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410077,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 3,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410078,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 4,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410079,
+      "V": 6,
+      "E": 12,
+      "paths": 10,
+      "words": 25,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410080,
+      "V": 7,
+      "E": 15,
+      "paths": 10,
+      "words": 28,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410081,
+      "V": 8,
+      "E": 14,
+      "paths": 12,
+      "words": 32,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410082,
+      "V": 9,
+      "E": 22,
+      "paths": 34,
+      "words": 110,
+      "peak": 25,
+      "sink": 25
+    },
+    {
+      "seed": 410083,
+      "V": 10,
+      "E": 23,
+      "paths": 23,
+      "words": 228,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410084,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410085,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 16,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410086,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 36,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410087,
+      "V": 7,
+      "E": 15,
+      "paths": 12,
+      "words": 24,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410088,
+      "V": 8,
+      "E": 18,
+      "paths": 16,
+      "words": 190,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410089,
+      "V": 9,
+      "E": 19,
+      "paths": 18,
+      "words": 75,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410090,
+      "V": 10,
+      "E": 22,
+      "paths": 20,
+      "words": 54,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410091,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410092,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 18,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410093,
+      "V": 6,
+      "E": 12,
+      "paths": 10,
+      "words": 70,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410094,
+      "V": 7,
+      "E": 15,
+      "paths": 15,
+      "words": 101,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410095,
+      "V": 8,
+      "E": 17,
+      "paths": 12,
+      "words": 168,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410096,
+      "V": 9,
+      "E": 20,
+      "paths": 13,
+      "words": 60,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410097,
+      "V": 10,
+      "E": 23,
+      "paths": 18,
+      "words": 92,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410098,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 9,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410099,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 24,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410100,
+      "V": 6,
+      "E": 8,
+      "paths": 4,
+      "words": 11,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410101,
+      "V": 7,
+      "E": 15,
+      "paths": 12,
+      "words": 30,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410102,
+      "V": 8,
+      "E": 19,
+      "paths": 16,
+      "words": 43,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410103,
+      "V": 9,
+      "E": 19,
+      "paths": 15,
+      "words": 180,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410104,
+      "V": 10,
+      "E": 18,
+      "paths": 10,
+      "words": 24,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410105,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 10,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410106,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 13,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410107,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 9,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410108,
+      "V": 7,
+      "E": 15,
+      "paths": 11,
+      "words": 38,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410109,
+      "V": 8,
+      "E": 18,
+      "paths": 14,
+      "words": 68,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410110,
+      "V": 9,
+      "E": 19,
+      "paths": 17,
+      "words": 42,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410111,
+      "V": 10,
+      "E": 13,
+      "paths": 5,
+      "words": 129,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410112,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410113,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 8,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410114,
+      "V": 6,
+      "E": 11,
+      "paths": 10,
+      "words": 41,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410115,
+      "V": 7,
+      "E": 15,
+      "paths": 12,
+      "words": 34,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410116,
+      "V": 8,
+      "E": 18,
+      "paths": 22,
+      "words": 213,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410117,
+      "V": 9,
+      "E": 20,
+      "paths": 15,
+      "words": 51,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410118,
+      "V": 10,
+      "E": 24,
+      "paths": 22,
+      "words": 178,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410119,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 10,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410120,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 26,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410121,
+      "V": 6,
+      "E": 13,
+      "paths": 9,
+      "words": 27,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410122,
+      "V": 7,
+      "E": 15,
+      "paths": 13,
+      "words": 77,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410123,
+      "V": 8,
+      "E": 20,
+      "paths": 24,
+      "words": 53,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410124,
+      "V": 9,
+      "E": 19,
+      "paths": 18,
+      "words": 59,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410125,
+      "V": 10,
+      "E": 21,
+      "paths": 16,
+      "words": 159,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410126,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 13,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410127,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 15,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410128,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 21,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410129,
+      "V": 7,
+      "E": 19,
+      "paths": 23,
+      "words": 89,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410130,
+      "V": 8,
+      "E": 16,
+      "paths": 10,
+      "words": 84,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410131,
+      "V": 9,
+      "E": 16,
+      "paths": 13,
+      "words": 92,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410132,
+      "V": 10,
+      "E": 22,
+      "paths": 15,
+      "words": 65,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410133,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 11,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410134,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 15,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410135,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 20,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410136,
+      "V": 7,
+      "E": 11,
+      "paths": 6,
+      "words": 35,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410137,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 63,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410138,
+      "V": 9,
+      "E": 22,
+      "paths": 18,
+      "words": 129,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410139,
+      "V": 10,
+      "E": 27,
+      "paths": 28,
+      "words": 266,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410140,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 3,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410141,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 31,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410142,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 13,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410143,
+      "V": 7,
+      "E": 15,
+      "paths": 16,
+      "words": 91,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410144,
+      "V": 8,
+      "E": 15,
+      "paths": 9,
+      "words": 48,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410145,
+      "V": 9,
+      "E": 20,
+      "paths": 19,
+      "words": 47,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410146,
+      "V": 10,
+      "E": 25,
+      "paths": 30,
+      "words": 315,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410147,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 6,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410148,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 11,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410149,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 22,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410150,
+      "V": 7,
+      "E": 11,
+      "paths": 6,
+      "words": 22,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410151,
+      "V": 8,
+      "E": 17,
+      "paths": 14,
+      "words": 62,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410152,
+      "V": 9,
+      "E": 21,
+      "paths": 17,
+      "words": 94,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410153,
+      "V": 10,
+      "E": 18,
+      "paths": 10,
+      "words": 41,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410154,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 3,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410155,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410156,
+      "V": 6,
+      "E": 11,
+      "paths": 8,
+      "words": 30,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410157,
+      "V": 7,
+      "E": 14,
+      "paths": 9,
+      "words": 22,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410158,
+      "V": 8,
+      "E": 20,
+      "paths": 25,
+      "words": 192,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410159,
+      "V": 9,
+      "E": 20,
+      "paths": 17,
+      "words": 33,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410160,
+      "V": 10,
+      "E": 26,
+      "paths": 34,
+      "words": 200,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410161,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 8,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410162,
+      "V": 5,
+      "E": 9,
+      "paths": 7,
+      "words": 32,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410163,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 19,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410164,
+      "V": 7,
+      "E": 13,
+      "paths": 10,
+      "words": 20,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410165,
+      "V": 8,
+      "E": 17,
+      "paths": 14,
+      "words": 24,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410166,
+      "V": 9,
+      "E": 19,
+      "paths": 16,
+      "words": 112,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410167,
+      "V": 10,
+      "E": 31,
+      "paths": 74,
+      "words": 408,
+      "peak": 27,
+      "sink": 27
+    },
+    {
+      "seed": 410168,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 4,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410169,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410170,
+      "V": 6,
+      "E": 8,
+      "paths": 5,
+      "words": 12,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410171,
+      "V": 7,
+      "E": 17,
+      "paths": 13,
+      "words": 33,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410172,
+      "V": 8,
+      "E": 21,
+      "paths": 27,
+      "words": 101,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410173,
+      "V": 9,
+      "E": 18,
+      "paths": 13,
+      "words": 104,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410174,
+      "V": 10,
+      "E": 20,
+      "paths": 26,
+      "words": 118,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410175,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 10,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410176,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410177,
+      "V": 6,
+      "E": 9,
+      "paths": 6,
+      "words": 35,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410178,
+      "V": 7,
+      "E": 17,
+      "paths": 19,
+      "words": 54,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410179,
+      "V": 8,
+      "E": 18,
+      "paths": 24,
+      "words": 66,
+      "peak": 19,
+      "sink": 19
+    },
+    {
+      "seed": 410180,
+      "V": 9,
+      "E": 18,
+      "paths": 13,
+      "words": 69,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410181,
+      "V": 10,
+      "E": 22,
+      "paths": 18,
+      "words": 94,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410182,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410183,
+      "V": 5,
+      "E": 6,
+      "paths": 4,
+      "words": 10,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410184,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 54,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410185,
+      "V": 7,
+      "E": 13,
+      "paths": 8,
+      "words": 27,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410186,
+      "V": 8,
+      "E": 19,
+      "paths": 19,
+      "words": 102,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410187,
+      "V": 9,
+      "E": 17,
+      "paths": 11,
+      "words": 44,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410188,
+      "V": 10,
+      "E": 30,
+      "paths": 76,
+      "words": 685,
+      "peak": 19,
+      "sink": 19
+    },
+    {
+      "seed": 410189,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410190,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 11,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410191,
+      "V": 6,
+      "E": 8,
+      "paths": 5,
+      "words": 29,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410192,
+      "V": 7,
+      "E": 17,
+      "paths": 14,
+      "words": 58,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410193,
+      "V": 8,
+      "E": 17,
+      "paths": 13,
+      "words": 42,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410194,
+      "V": 9,
+      "E": 18,
+      "paths": 12,
+      "words": 46,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410195,
+      "V": 10,
+      "E": 24,
+      "paths": 23,
+      "words": 103,
+      "peak": 16,
+      "sink": 16
+    },
+    {
+      "seed": 410196,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 3,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410197,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 8,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410198,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 8,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410199,
+      "V": 7,
+      "E": 14,
+      "paths": 9,
+      "words": 32,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410200,
+      "V": 8,
+      "E": 17,
+      "paths": 14,
+      "words": 29,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410201,
+      "V": 9,
+      "E": 19,
+      "paths": 22,
+      "words": 193,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410202,
+      "V": 10,
+      "E": 22,
+      "paths": 21,
+      "words": 84,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410203,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410204,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 33,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410205,
+      "V": 6,
+      "E": 8,
+      "paths": 4,
+      "words": 26,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410206,
+      "V": 7,
+      "E": 15,
+      "paths": 14,
+      "words": 59,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410207,
+      "V": 8,
+      "E": 13,
+      "paths": 7,
+      "words": 32,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410208,
+      "V": 9,
+      "E": 20,
+      "paths": 16,
+      "words": 90,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410209,
+      "V": 10,
+      "E": 20,
+      "paths": 14,
+      "words": 70,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410210,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 9,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410211,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 17,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410212,
+      "V": 6,
+      "E": 12,
+      "paths": 9,
+      "words": 45,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410213,
+      "V": 7,
+      "E": 14,
+      "paths": 11,
+      "words": 89,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410214,
+      "V": 8,
+      "E": 16,
+      "paths": 17,
+      "words": 101,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410215,
+      "V": 9,
+      "E": 19,
+      "paths": 19,
+      "words": 108,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410216,
+      "V": 10,
+      "E": 19,
+      "paths": 14,
+      "words": 112,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410217,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410218,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 24,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410219,
+      "V": 6,
+      "E": 8,
+      "paths": 4,
+      "words": 25,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410220,
+      "V": 7,
+      "E": 12,
+      "paths": 8,
+      "words": 22,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410221,
+      "V": 8,
+      "E": 19,
+      "paths": 17,
+      "words": 75,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410222,
+      "V": 9,
+      "E": 20,
+      "paths": 22,
+      "words": 108,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410223,
+      "V": 10,
+      "E": 19,
+      "paths": 19,
+      "words": 83,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410224,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410225,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410226,
+      "V": 6,
+      "E": 12,
+      "paths": 8,
+      "words": 17,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410227,
+      "V": 7,
+      "E": 14,
+      "paths": 16,
+      "words": 105,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410228,
+      "V": 8,
+      "E": 15,
+      "paths": 9,
+      "words": 24,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410229,
+      "V": 9,
+      "E": 18,
+      "paths": 15,
+      "words": 216,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410230,
+      "V": 10,
+      "E": 22,
+      "paths": 14,
+      "words": 50,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410231,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 4,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410232,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 11,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410233,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 17,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410234,
+      "V": 7,
+      "E": 15,
+      "paths": 14,
+      "words": 46,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410235,
+      "V": 8,
+      "E": 19,
+      "paths": 23,
+      "words": 191,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410236,
+      "V": 9,
+      "E": 20,
+      "paths": 18,
+      "words": 54,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410237,
+      "V": 10,
+      "E": 20,
+      "paths": 14,
+      "words": 148,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410238,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410239,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 17,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410240,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 7,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410241,
+      "V": 7,
+      "E": 14,
+      "paths": 11,
+      "words": 25,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410242,
+      "V": 8,
+      "E": 16,
+      "paths": 17,
+      "words": 51,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410243,
+      "V": 9,
+      "E": 21,
+      "paths": 23,
+      "words": 407,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410244,
+      "V": 10,
+      "E": 18,
+      "paths": 10,
+      "words": 60,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410245,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 6,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410246,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 11,
+      "peak": 4,
+      "sink": 3
+    },
+    {
+      "seed": 410247,
+      "V": 6,
+      "E": 11,
+      "paths": 9,
+      "words": 19,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410248,
+      "V": 7,
+      "E": 12,
+      "paths": 7,
+      "words": 62,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410249,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 102,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410250,
+      "V": 9,
+      "E": 19,
+      "paths": 18,
+      "words": 66,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410251,
+      "V": 10,
+      "E": 18,
+      "paths": 12,
+      "words": 130,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410252,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410253,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 6,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410254,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 13,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410255,
+      "V": 7,
+      "E": 14,
+      "paths": 9,
+      "words": 23,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410256,
+      "V": 8,
+      "E": 21,
+      "paths": 27,
+      "words": 140,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410257,
+      "V": 9,
+      "E": 20,
+      "paths": 13,
+      "words": 56,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410258,
+      "V": 10,
+      "E": 20,
+      "paths": 13,
+      "words": 85,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410259,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 10,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410260,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 11,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410261,
+      "V": 6,
+      "E": 12,
+      "paths": 9,
+      "words": 43,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410262,
+      "V": 7,
+      "E": 13,
+      "paths": 8,
+      "words": 17,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410263,
+      "V": 8,
+      "E": 20,
+      "paths": 29,
+      "words": 374,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410264,
+      "V": 9,
+      "E": 23,
+      "paths": 26,
+      "words": 164,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410265,
+      "V": 10,
+      "E": 18,
+      "paths": 11,
+      "words": 42,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410266,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 13,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410267,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 19,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410268,
+      "V": 6,
+      "E": 13,
+      "paths": 9,
+      "words": 27,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410269,
+      "V": 7,
+      "E": 15,
+      "paths": 14,
+      "words": 76,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410270,
+      "V": 8,
+      "E": 21,
+      "paths": 27,
+      "words": 180,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410271,
+      "V": 9,
+      "E": 19,
+      "paths": 14,
+      "words": 89,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410272,
+      "V": 10,
+      "E": 24,
+      "paths": 24,
+      "words": 129,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410273,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 8,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410274,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 12,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410275,
+      "V": 6,
+      "E": 12,
+      "paths": 8,
+      "words": 27,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410276,
+      "V": 7,
+      "E": 16,
+      "paths": 15,
+      "words": 40,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410277,
+      "V": 8,
+      "E": 18,
+      "paths": 19,
+      "words": 31,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410278,
+      "V": 9,
+      "E": 20,
+      "paths": 19,
+      "words": 192,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410279,
+      "V": 10,
+      "E": 27,
+      "paths": 36,
+      "words": 452,
+      "peak": 19,
+      "sink": 19
+    },
+    {
+      "seed": 410280,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 8,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410281,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 9,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410282,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410283,
+      "V": 7,
+      "E": 12,
+      "paths": 8,
+      "words": 33,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410284,
+      "V": 8,
+      "E": 16,
+      "paths": 14,
+      "words": 66,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410285,
+      "V": 9,
+      "E": 18,
+      "paths": 12,
+      "words": 35,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410286,
+      "V": 10,
+      "E": 23,
+      "paths": 26,
+      "words": 248,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410287,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 5,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410288,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 18,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410289,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 24,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410290,
+      "V": 7,
+      "E": 15,
+      "paths": 11,
+      "words": 74,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410291,
+      "V": 8,
+      "E": 15,
+      "paths": 9,
+      "words": 78,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410292,
+      "V": 9,
+      "E": 16,
+      "paths": 11,
+      "words": 60,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410293,
+      "V": 10,
+      "E": 20,
+      "paths": 14,
+      "words": 74,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410294,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 10,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410295,
+      "V": 5,
+      "E": 9,
+      "paths": 7,
+      "words": 18,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410296,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410297,
+      "V": 7,
+      "E": 13,
+      "paths": 10,
+      "words": 43,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410298,
+      "V": 8,
+      "E": 21,
+      "paths": 23,
+      "words": 212,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410299,
+      "V": 9,
+      "E": 21,
+      "paths": 21,
+      "words": 74,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410300,
+      "V": 10,
+      "E": 20,
+      "paths": 20,
+      "words": 46,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410301,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 11,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410302,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 11,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410303,
+      "V": 6,
+      "E": 9,
+      "paths": 6,
+      "words": 28,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410304,
+      "V": 7,
+      "E": 17,
+      "paths": 18,
+      "words": 37,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410305,
+      "V": 8,
+      "E": 16,
+      "paths": 11,
+      "words": 106,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410306,
+      "V": 9,
+      "E": 21,
+      "paths": 27,
+      "words": 120,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410307,
+      "V": 10,
+      "E": 20,
+      "paths": 13,
+      "words": 42,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410308,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 10,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410309,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 15,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410310,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 30,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410311,
+      "V": 7,
+      "E": 14,
+      "paths": 11,
+      "words": 39,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410312,
+      "V": 8,
+      "E": 17,
+      "paths": 18,
+      "words": 77,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410313,
+      "V": 9,
+      "E": 16,
+      "paths": 13,
+      "words": 27,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410314,
+      "V": 10,
+      "E": 25,
+      "paths": 18,
+      "words": 73,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410315,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 8,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410316,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 20,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410317,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 38,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410318,
+      "V": 7,
+      "E": 13,
+      "paths": 9,
+      "words": 22,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410319,
+      "V": 8,
+      "E": 15,
+      "paths": 10,
+      "words": 36,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410320,
+      "V": 9,
+      "E": 17,
+      "paths": 10,
+      "words": 10,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410321,
+      "V": 10,
+      "E": 17,
+      "paths": 9,
+      "words": 24,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410322,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410323,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 16,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410324,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 13,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410325,
+      "V": 7,
+      "E": 19,
+      "paths": 27,
+      "words": 120,
+      "peak": 16,
+      "sink": 16
+    },
+    {
+      "seed": 410326,
+      "V": 8,
+      "E": 18,
+      "paths": 16,
+      "words": 73,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410327,
+      "V": 9,
+      "E": 21,
+      "paths": 16,
+      "words": 91,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410328,
+      "V": 10,
+      "E": 26,
+      "paths": 24,
+      "words": 141,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410329,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410330,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 10,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410331,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 29,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410332,
+      "V": 7,
+      "E": 16,
+      "paths": 16,
+      "words": 115,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410333,
+      "V": 8,
+      "E": 18,
+      "paths": 20,
+      "words": 270,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410334,
+      "V": 9,
+      "E": 21,
+      "paths": 20,
+      "words": 77,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410335,
+      "V": 10,
+      "E": 22,
+      "paths": 17,
+      "words": 61,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410336,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 9,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410337,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 12,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410338,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 20,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410339,
+      "V": 7,
+      "E": 14,
+      "paths": 14,
+      "words": 102,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410340,
+      "V": 8,
+      "E": 14,
+      "paths": 9,
+      "words": 80,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410341,
+      "V": 9,
+      "E": 21,
+      "paths": 34,
+      "words": 154,
+      "peak": 19,
+      "sink": 19
+    },
+    {
+      "seed": 410342,
+      "V": 10,
+      "E": 25,
+      "paths": 19,
+      "words": 78,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410343,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 4,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410344,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 12,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410345,
+      "V": 6,
+      "E": 8,
+      "paths": 4,
+      "words": 15,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410346,
+      "V": 7,
+      "E": 13,
+      "paths": 8,
+      "words": 17,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410347,
+      "V": 8,
+      "E": 15,
+      "paths": 10,
+      "words": 146,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410348,
+      "V": 9,
+      "E": 22,
+      "paths": 27,
+      "words": 94,
+      "peak": 16,
+      "sink": 16
+    },
+    {
+      "seed": 410349,
+      "V": 10,
+      "E": 16,
+      "paths": 9,
+      "words": 116,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410350,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410351,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 21,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410352,
+      "V": 6,
+      "E": 11,
+      "paths": 9,
+      "words": 30,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410353,
+      "V": 7,
+      "E": 15,
+      "paths": 12,
+      "words": 23,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410354,
+      "V": 8,
+      "E": 18,
+      "paths": 24,
+      "words": 120,
+      "peak": 16,
+      "sink": 16
+    },
+    {
+      "seed": 410355,
+      "V": 9,
+      "E": 17,
+      "paths": 10,
+      "words": 29,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410356,
+      "V": 10,
+      "E": 19,
+      "paths": 13,
+      "words": 54,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410357,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410358,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 14,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410359,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 18,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410360,
+      "V": 7,
+      "E": 15,
+      "paths": 12,
+      "words": 40,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410361,
+      "V": 8,
+      "E": 15,
+      "paths": 10,
+      "words": 36,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410362,
+      "V": 9,
+      "E": 23,
+      "paths": 29,
+      "words": 383,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410363,
+      "V": 10,
+      "E": 22,
+      "paths": 22,
+      "words": 196,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410364,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410365,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 14,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410366,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 32,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410367,
+      "V": 7,
+      "E": 13,
+      "paths": 15,
+      "words": 161,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410368,
+      "V": 8,
+      "E": 20,
+      "paths": 30,
+      "words": 192,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410369,
+      "V": 9,
+      "E": 22,
+      "paths": 18,
+      "words": 80,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410370,
+      "V": 10,
+      "E": 22,
+      "paths": 25,
+      "words": 339,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410371,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410372,
+      "V": 5,
+      "E": 9,
+      "paths": 6,
+      "words": 16,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410373,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 58,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410374,
+      "V": 7,
+      "E": 14,
+      "paths": 9,
+      "words": 44,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410375,
+      "V": 8,
+      "E": 18,
+      "paths": 14,
+      "words": 59,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410376,
+      "V": 9,
+      "E": 20,
+      "paths": 15,
+      "words": 42,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410377,
+      "V": 10,
+      "E": 21,
+      "paths": 19,
+      "words": 113,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410378,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410379,
+      "V": 5,
+      "E": 9,
+      "paths": 6,
+      "words": 29,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410380,
+      "V": 6,
+      "E": 12,
+      "paths": 8,
+      "words": 22,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410381,
+      "V": 7,
+      "E": 14,
+      "paths": 10,
+      "words": 76,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410382,
+      "V": 8,
+      "E": 20,
+      "paths": 18,
+      "words": 186,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410383,
+      "V": 9,
+      "E": 23,
+      "paths": 33,
+      "words": 134,
+      "peak": 18,
+      "sink": 18
+    },
+    {
+      "seed": 410384,
+      "V": 10,
+      "E": 15,
+      "paths": 8,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410385,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410386,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 6,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410387,
+      "V": 6,
+      "E": 8,
+      "paths": 4,
+      "words": 9,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410388,
+      "V": 7,
+      "E": 16,
+      "paths": 16,
+      "words": 109,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410389,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 59,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410390,
+      "V": 9,
+      "E": 23,
+      "paths": 22,
+      "words": 135,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410391,
+      "V": 10,
+      "E": 23,
+      "paths": 15,
+      "words": 47,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410392,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410393,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 23,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410394,
+      "V": 6,
+      "E": 12,
+      "paths": 10,
+      "words": 64,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410395,
+      "V": 7,
+      "E": 17,
+      "paths": 17,
+      "words": 75,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410396,
+      "V": 8,
+      "E": 17,
+      "paths": 12,
+      "words": 54,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410397,
+      "V": 9,
+      "E": 15,
+      "paths": 10,
+      "words": 72,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410398,
+      "V": 10,
+      "E": 29,
+      "paths": 41,
+      "words": 266,
+      "peak": 19,
+      "sink": 19
+    },
+    {
+      "seed": 410399,
+      "V": 4,
+      "E": 3,
+      "paths": 1,
+      "words": 8,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410400,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 15,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410401,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 25,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410402,
+      "V": 7,
+      "E": 14,
+      "paths": 13,
+      "words": 23,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410403,
+      "V": 8,
+      "E": 18,
+      "paths": 16,
+      "words": 67,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410404,
+      "V": 9,
+      "E": 20,
+      "paths": 19,
+      "words": 290,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410405,
+      "V": 10,
+      "E": 25,
+      "paths": 26,
+      "words": 121,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410406,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 4,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410407,
+      "V": 5,
+      "E": 6,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410408,
+      "V": 6,
+      "E": 12,
+      "paths": 9,
+      "words": 27,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410409,
+      "V": 7,
+      "E": 14,
+      "paths": 15,
+      "words": 40,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410410,
+      "V": 8,
+      "E": 18,
+      "paths": 18,
+      "words": 119,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410411,
+      "V": 9,
+      "E": 19,
+      "paths": 19,
+      "words": 53,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410412,
+      "V": 10,
+      "E": 21,
+      "paths": 16,
+      "words": 231,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410413,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410414,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 11,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410415,
+      "V": 6,
+      "E": 9,
+      "paths": 5,
+      "words": 21,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410416,
+      "V": 7,
+      "E": 18,
+      "paths": 21,
+      "words": 115,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410417,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 25,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410418,
+      "V": 9,
+      "E": 18,
+      "paths": 12,
+      "words": 154,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410419,
+      "V": 10,
+      "E": 21,
+      "paths": 13,
+      "words": 57,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410420,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 7,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410421,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 11,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410422,
+      "V": 6,
+      "E": 11,
+      "paths": 9,
+      "words": 28,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410423,
+      "V": 7,
+      "E": 14,
+      "paths": 11,
+      "words": 19,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410424,
+      "V": 8,
+      "E": 18,
+      "paths": 18,
+      "words": 198,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410425,
+      "V": 9,
+      "E": 21,
+      "paths": 16,
+      "words": 48,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410426,
+      "V": 10,
+      "E": 22,
+      "paths": 16,
+      "words": 187,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410427,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410428,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 19,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410429,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 11,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410430,
+      "V": 7,
+      "E": 13,
+      "paths": 9,
+      "words": 29,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410431,
+      "V": 8,
+      "E": 16,
+      "paths": 12,
+      "words": 66,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410432,
+      "V": 9,
+      "E": 19,
+      "paths": 18,
+      "words": 254,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410433,
+      "V": 10,
+      "E": 25,
+      "paths": 25,
+      "words": 63,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410434,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410435,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 20,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410436,
+      "V": 6,
+      "E": 12,
+      "paths": 10,
+      "words": 35,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410437,
+      "V": 7,
+      "E": 15,
+      "paths": 11,
+      "words": 127,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410438,
+      "V": 8,
+      "E": 14,
+      "paths": 8,
+      "words": 46,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410439,
+      "V": 9,
+      "E": 21,
+      "paths": 22,
+      "words": 141,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410440,
+      "V": 10,
+      "E": 25,
+      "paths": 24,
+      "words": 162,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410441,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 4,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410442,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 17,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410443,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 25,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410444,
+      "V": 7,
+      "E": 12,
+      "paths": 7,
+      "words": 37,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410445,
+      "V": 8,
+      "E": 18,
+      "paths": 12,
+      "words": 106,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410446,
+      "V": 9,
+      "E": 21,
+      "paths": 18,
+      "words": 108,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410447,
+      "V": 10,
+      "E": 23,
+      "paths": 21,
+      "words": 183,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410448,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 8,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410449,
+      "V": 5,
+      "E": 10,
+      "paths": 8,
+      "words": 23,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410450,
+      "V": 6,
+      "E": 10,
+      "paths": 6,
+      "words": 14,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410451,
+      "V": 7,
+      "E": 17,
+      "paths": 20,
+      "words": 124,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410452,
+      "V": 8,
+      "E": 16,
+      "paths": 11,
+      "words": 34,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410453,
+      "V": 9,
+      "E": 23,
+      "paths": 39,
+      "words": 600,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410454,
+      "V": 10,
+      "E": 22,
+      "paths": 16,
+      "words": 126,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410455,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 12,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410456,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 25,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410457,
+      "V": 6,
+      "E": 14,
+      "paths": 12,
+      "words": 23,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410458,
+      "V": 7,
+      "E": 16,
+      "paths": 12,
+      "words": 29,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410459,
+      "V": 8,
+      "E": 22,
+      "paths": 22,
+      "words": 106,
+      "peak": 17,
+      "sink": 17
+    },
+    {
+      "seed": 410460,
+      "V": 9,
+      "E": 17,
+      "paths": 13,
+      "words": 127,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410461,
+      "V": 10,
+      "E": 23,
+      "paths": 19,
+      "words": 229,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410462,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 3,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410463,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 4,
+      "peak": 2,
+      "sink": 2
+    },
+    {
+      "seed": 410464,
+      "V": 6,
+      "E": 11,
+      "paths": 8,
+      "words": 43,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410465,
+      "V": 7,
+      "E": 13,
+      "paths": 8,
+      "words": 32,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410466,
+      "V": 8,
+      "E": 18,
+      "paths": 18,
+      "words": 40,
+      "peak": 13,
+      "sink": 13
+    },
+    {
+      "seed": 410467,
+      "V": 9,
+      "E": 20,
+      "paths": 21,
+      "words": 210,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410468,
+      "V": 10,
+      "E": 21,
+      "paths": 20,
+      "words": 197,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410469,
+      "V": 4,
+      "E": 6,
+      "paths": 4,
+      "words": 11,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410470,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 15,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410471,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 23,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410472,
+      "V": 7,
+      "E": 11,
+      "paths": 6,
+      "words": 17,
+      "peak": 6,
+      "sink": 6
+    },
+    {
+      "seed": 410473,
+      "V": 8,
+      "E": 17,
+      "paths": 12,
+      "words": 102,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410474,
+      "V": 9,
+      "E": 20,
+      "paths": 16,
+      "words": 134,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410475,
+      "V": 10,
+      "E": 19,
+      "paths": 11,
+      "words": 52,
+      "peak": 14,
+      "sink": 14
+    },
+    {
+      "seed": 410476,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 12,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410477,
+      "V": 5,
+      "E": 8,
+      "paths": 5,
+      "words": 16,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410478,
+      "V": 6,
+      "E": 11,
+      "paths": 9,
+      "words": 17,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410479,
+      "V": 7,
+      "E": 14,
+      "paths": 14,
+      "words": 41,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410480,
+      "V": 8,
+      "E": 20,
+      "paths": 38,
+      "words": 242,
+      "peak": 15,
+      "sink": 15
+    },
+    {
+      "seed": 410481,
+      "V": 9,
+      "E": 22,
+      "paths": 20,
+      "words": 135,
+      "peak": 18,
+      "sink": 18
+    },
+    {
+      "seed": 410482,
+      "V": 10,
+      "E": 18,
+      "paths": 16,
+      "words": 41,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410483,
+      "V": 4,
+      "E": 5,
+      "paths": 3,
+      "words": 7,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410484,
+      "V": 5,
+      "E": 8,
+      "paths": 6,
+      "words": 16,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410485,
+      "V": 6,
+      "E": 10,
+      "paths": 8,
+      "words": 13,
+      "peak": 7,
+      "sink": 7
+    },
+    {
+      "seed": 410486,
+      "V": 7,
+      "E": 16,
+      "paths": 12,
+      "words": 51,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410487,
+      "V": 8,
+      "E": 19,
+      "paths": 14,
+      "words": 51,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410488,
+      "V": 9,
+      "E": 22,
+      "paths": 30,
+      "words": 268,
+      "peak": 18,
+      "sink": 18
+    },
+    {
+      "seed": 410489,
+      "V": 10,
+      "E": 23,
+      "paths": 15,
+      "words": 95,
+      "peak": 11,
+      "sink": 11
+    },
+    {
+      "seed": 410490,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 5,
+      "peak": 3,
+      "sink": 3
+    },
+    {
+      "seed": 410491,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 11,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410492,
+      "V": 6,
+      "E": 12,
+      "paths": 9,
+      "words": 21,
+      "peak": 8,
+      "sink": 8
+    },
+    {
+      "seed": 410493,
+      "V": 7,
+      "E": 13,
+      "paths": 8,
+      "words": 18,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410494,
+      "V": 8,
+      "E": 17,
+      "paths": 13,
+      "words": 111,
+      "peak": 12,
+      "sink": 12
+    },
+    {
+      "seed": 410495,
+      "V": 9,
+      "E": 19,
+      "paths": 13,
+      "words": 58,
+      "peak": 9,
+      "sink": 9
+    },
+    {
+      "seed": 410496,
+      "V": 10,
+      "E": 20,
+      "paths": 23,
+      "words": 199,
+      "peak": 10,
+      "sink": 10
+    },
+    {
+      "seed": 410497,
+      "V": 4,
+      "E": 4,
+      "paths": 2,
+      "words": 6,
+      "peak": 4,
+      "sink": 4
+    },
+    {
+      "seed": 410498,
+      "V": 5,
+      "E": 7,
+      "paths": 4,
+      "words": 23,
+      "peak": 5,
+      "sink": 5
+    },
+    {
+      "seed": 410499,
+      "V": 6,
+      "E": 11,
+      "paths": 7,
+      "words": 20,
+      "peak": 7,
+      "sink": 7
+    }
+  ],
+  "failures": [],
+  "peak": 27
+}

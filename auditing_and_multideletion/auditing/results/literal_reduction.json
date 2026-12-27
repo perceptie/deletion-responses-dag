@@ -1,0 +1,27 @@
+{
+  "items": [
+    2
+  ],
+  "target": 1,
+  "x": [
+    1,
+    1
+  ],
+  "V": 128,
+  "E": 207,
+  "enumerated_physical_paths": 8454140,
+  "literal_hull": [
+    [
+      4161536,
+      65536
+    ],
+    [
+      4227068,
+      0
+    ]
+  ],
+  "threshold": 4227183,
+  "literal_beta_f": 4227072,
+  "passes": true,
+  "kernel_stdout": "ok 728.270379 13612 0 2 23 2.9801980198 2 1.2"
+}
